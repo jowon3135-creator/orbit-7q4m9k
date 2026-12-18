@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.12.5</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.12.7</title>
 <meta name="description" content="인천공항에서 출발해 세계 곳곳의 친구들을 만나 보세요. 도쿄의 벚꽃 거리부터 교토의 찻집, 후지산까지 직접 여행할 수 있어요!">
 <link rel="canonical" href="https://jowon3135-creator.github.io/orbit-7q4m9k/">
 <meta property="og:type" content="website">
@@ -1217,7 +1217,7 @@ function guideHint(){
  const dx=o.x-x,dy=o.y-y
  let way=Math.abs(dx)>Math.abs(dy)?(dx>0?'오른쪽':'왼쪽'):(dy>0?'아래쪽':'위쪽')
  if(!inside&&Math.abs(y-565)<34&&(x-1043)*(o.x-1043)<0&&Math.abs(x-1043)<150)way='아래쪽'
- const action=byTouch?'금빛 '+o.verb+' 버튼을 눌러요.':'스페이스바 또는 '+o.verb+' 버튼을 눌러요.'
+ const action=byTouch?'내 머리 위 금빛 '+o.verb+' 버튼을 눌러요.':'스페이스바 또는 '+o.verb+' 버튼을 눌러요.'
  msg=near===id?action:(byTouch?'빈 곳을 누른 채 '+way+'으로 밀어 ':'방향키 또는 WASD로 '+way+'으로 걸어 ')+name+(id===0||id===4?'에게':' 쪽으로')+' 가요.'
  }
  if(coach.textContent!==msg)coach.textContent=msg
@@ -2007,7 +2007,7 @@ function addTools(row,jp){
 addTools(toolsRow,false)
 
 const tokyo=(()=>{
-const ui=document.getElementById('jpHost').attachShadow({mode:'open'}),$=id=>ui.getElementById(id);ui.innerHTML="<style>\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}:host{color:#193749;font:bold 16px system-ui}button{font:inherit;cursor:pointer}button:active{translate:0 2px}[hidden]{display:none!important}\n#jp{position:fixed;inset:0;z-index:45;background:#182741;display:grid;place-items:center;touch-action:none}\n#jp[hidden],#jp [hidden]{display:none!important}\n#jp main{min-height:0;position:relative;width:min(100vw,177.77dvh);aspect-ratio:16/9;display:block;overflow:hidden;container-type:inline-size}\n#jp canvas{width:100%;height:100%;display:block}\n#jp button,#jp b,#jp output{font:bold clamp(13px,1.7cqw,23px) system-ui;color:#183951;background:#fff6dc;border:2px solid #693e29;box-shadow:0 3px #583522;border-radius:14px;padding:.55em .84em;white-space:nowrap}\n#jp b,#jp output{color:white;background:#112f4bed;border-color:#ffebaf;box-shadow:none}\n#jp nav{position:absolute;top:3%;left:2%;right:2%;display:flex;gap:8px;align-items:center}\n#jp nav b{margin-right:auto}\n#jp output{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font-size:clamp(12px,1.6cqw,23px);pointer-events:none}\n#jpPeople{position:absolute;inset:0;pointer-events:none;z-index:1}\n#jp nav,#jp article,#jp output{z-index:3}\n#jp .spot{position:absolute;transform:translate(-50%,-50%);background:#ffdc74}\n#jp #jpSpots .busLink{background:#ffd355!important;z-index:2!important;top:91%!important;left:50%!important}#jp .spot.busLink:after,#jp .spot.pinned:after{display:none}\n#jp .spot.pinned{background:#133958!important;color:#fff5c8;border-color:#ffe4a0}\n#jp .spot:after{content:'';position:absolute;left:calc(50% - 7px);bottom:-14px;border:7px solid transparent;border-top-color:#633828}\n#jp article{display:block;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(94%,630px);padding:2cqw;background:#fff9e9;border:3px solid #73452c;border-radius:20px;box-shadow:0 6px #563325;color:#283747;font:bold clamp(14px,1.7cqw,22px) system-ui;word-break:keep-all}\n#jp article strong{color:#106e67}#jp article p{font:inherit;margin:.6em 0;line-height:1.45}#jp article div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}\n#jp article.talk button:last-child,#jp article.win button{background:#11776b;color:white}\n#stick{position:fixed;pointer-events:none;border:2px solid #ffffffa8;width:104px;height:104px;border-radius:50%;box-shadow:0 0 3px #3334}i{position:absolute;inset:29px;background:#ffffff9e;border-radius:50%}\n#who{background:#162941f5;border:2px solid #ffeaad;border-radius:11px;box-shadow:0 3px 0 #1b122b80;padding:4px 11px;font-size:clamp(14px,1.9vw,18px);line-height:1.35}\n#who:after{content:\"\";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffeaad}\n#act,.sample{--base:#9a4f25;--rim:#452535;--hi:#fffbd4;background:linear-gradient(#fff5b1,#ffd05d 55%,#ffbf44);border:3px solid var(--rim);border-radius:18px;color:#4b2516;font-weight:900;box-shadow:inset 0 3px var(--hi),inset 0 -4px #87300f27,0 5px var(--base),0 8px var(--rim),0 10px 8px #32142255;text-shadow:0 1px #fff7de;position:relative}\n#act{position:fixed;bottom:var(--lift,23%);right:max(7%,env(safe-area-inset-right));padding:6px 14px;min-width:clamp(98px,15vw,146px);min-height:clamp(53px,8vh,71px);font-size:clamp(21px,3vw,27px)}\n#act:before,#act:after,.sample:before,.sample:after{content:\"\";position:absolute;width:5px;height:5px;background:currentColor;opacity:.55;rotate:45deg;top:calc(50% - 2px);left:11px}\n#act:after,.sample:after{left:auto;right:11px}\n#act:active{box-shadow:inset 0 2px #0002,0 2px var(--rim)}\n@keyframes press{0%,12%,100%{transform:none}5%{transform:translateY(5px);box-shadow:inset 0 2px #0001,0 2px var(--base),0 4px var(--rim)}}\n#act,#stick,#who{z-index:48;touch-action:none}#act{width:clamp(98px,15vw,146px);height:clamp(56px,8vh,72px);padding:2px 8px;line-height:1.13}\n#act small{display:block;font-size:14px}#act:not(:active){animation:press 4s 1.5s infinite}\n#who{position:fixed;pointer-events:none;color:white;transform:translate(-50%,-100%);white-space:nowrap}\n@media(prefers-reduced-motion:reduce){#act:not(:active){animation:none}}\n#jp nav{pointer-events:none}#jp nav button{pointer-events:auto;min-height:42px}#jp nav b{font-size:clamp(13px,1.55cqw,20px)}\n#jp main{height:auto}#jp article{max-height:96%;overflow:auto;touch-action:pan-y;bottom:50%;transform:translate(-50%,50%);box-shadow:0 0 0 200vw #0c173777,0 6px #563325}\n#jp article button{min-height:42px}#jp article div{gap:10px}\n#jp canvas{outline:0}#jp output{max-width:98%;white-space:normal;width:max-content;text-align:center}\n#turn{display:none}@media(orientation:portrait){#turn{display:block;position:fixed;top:9%;width:100%;text-align:center;color:white;z-index:50;pointer-events:none}}\n#act{display:flex;flex-direction:column;align-items:center;justify-content:center}#verb{display:block;line-height:1.25;font-weight:700}#act,#who{font-family:\"Noto Sans CJK KR\",\"Malgun Gothic\",sans-serif}#act small[hidden]{display:none}\n#jp article:is(.choice,.quiz,.win){width:min(92%,530px);text-align:center;padding:clamp(10px,2cqw,24px);border-radius:23px}\n#jp article:is(.choice,.quiz) strong{display:inline-block;background:#176966;color:white;border-radius:18px;padding:.25em 1em;font-size:.92em}\n#jp article.quiz strong{background:#674495}\n#jp article.quiz p,#jp article.choice p{font-size:1.08em}\n#jp article:is(.quiz,.choice) div{display:grid;grid-template-columns:1fr;gap:9px}\n#jp article.quiz div{grid-template-columns:1fr 1fr}\n#jp article:is(.choice,.quiz) button{white-space:normal;background:white;color:#213853;border-color:#bc8957;box-shadow:0 3px #c8935c;min-height:44px;padding:.45em}\n#jp article.quiz button{min-height:56px;border-color:#9573b6;box-shadow:0 3px #9573b6}\n#jp article:is(.choice,.quiz) button.cancel{grid-column:1/-1;order:2;background:none;color:#54626d;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:4px;min-height:36px;padding:1px}\n#jp article.win{width:min(85%,320px)}#jp article.win strong{font-size:1.25em}#jp article.win div{justify-content:center}#jp article.win button{width:55%}\n#jp main:has(article:not([hidden])) nav button{pointer-events:none}\n@media(max-height:340px),(max-width:470px){#jp article:is(.quiz,.choice) p{margin:5px 0;font-size:14px}#jp article:is(.choice,.quiz) div{gap:6px}#jp article.quiz button{min-height:42px}}\n</style><div id=\"jp\" hidden><main><canvas width=\"1280\" height=\"720\" tabindex=\"0\" aria-label=\"도쿄 여행\"></canvas><div id=\"jpSpots\"></div><canvas id=\"jpPeople\" width=\"1280\" height=\"720\" aria-hidden=\"true\"></canvas><nav><b></b><button id=\"jpBack\"></button><button id=\"how\">도움말</button></nav><output></output><article hidden role=\"dialog\"><strong></strong><p></p><div></div></article></main></div>\n\n<span hidden id=who></span><button hidden id=act aria-describedby=who><b id=verb></b><small id=key>Space</small></button><div id=stick hidden><i></i></div>\n";
+const ui=document.getElementById('jpHost').attachShadow({mode:'open'}),$=id=>ui.getElementById(id);ui.innerHTML="<style>\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}:host{color:#193749;font:bold 16px system-ui}button{font:inherit;cursor:pointer}button:active{translate:0 2px}[hidden]{display:none!important}\n#jp{position:fixed;inset:0;z-index:45;background:#182741;display:grid;place-items:center;touch-action:none}\n#jp[hidden],#jp [hidden]{display:none!important}\n#jp main{min-height:0;position:relative;width:min(100vw,177.77dvh);aspect-ratio:16/9;display:block;overflow:hidden;container-type:inline-size}\n#jp canvas{width:100%;height:100%;display:block}\n#jp button,#jp b,#jp output{font:bold clamp(13px,1.7cqw,23px) system-ui;color:#183951;background:#fff6dc;border:2px solid #693e29;box-shadow:0 3px #583522;border-radius:14px;padding:.55em .84em;white-space:nowrap}\n#jp b,#jp output{color:white;background:#112f4bed;border-color:#ffebaf;box-shadow:none}\n#jp nav{position:absolute;top:3%;left:2%;right:2%;display:flex;gap:8px;align-items:center}\n#jp nav b{margin-right:auto}\n#jp output{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font-size:clamp(12px,1.6cqw,23px);pointer-events:none}\n#jpPeople{position:absolute;inset:0;pointer-events:none;z-index:1}\n#jp nav,#jp article,#jp output{z-index:3}\n#jp .spot{position:absolute;transform:translate(-50%,-50%);background:#ffdc74}\n#jp #jpSpots .busLink{background:#ffd355!important;z-index:2!important;top:91%!important;left:50%!important}#jp .spot.busLink:after,#jp .spot.pinned:after{display:none}\n#jp .spot.pinned{background:#133958!important;color:#fff5c8;border-color:#ffe4a0}\n#jp .spot:after{content:'';position:absolute;left:calc(50% - 7px);bottom:-14px;border:7px solid transparent;border-top-color:#633828}\n#jp article{display:block;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(94%,630px);padding:2cqw;background:#fff9e9;border:3px solid #73452c;border-radius:20px;box-shadow:0 6px #563325;color:#283747;font:bold clamp(14px,1.7cqw,22px) system-ui;word-break:keep-all}\n#jp article strong{color:#106e67}#jp article p{font:inherit;margin:.6em 0;line-height:1.45}#jp article div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}\n#jp article.talk button:last-child,#jp article.win button{background:#11776b;color:white}\n#stick{position:fixed;pointer-events:none;border:2px solid #ffffffa8;width:104px;height:104px;border-radius:50%;box-shadow:0 0 3px #3334}i{position:absolute;inset:29px;background:#ffffff9e;border-radius:50%}\n#who{background:#162941f5;border:2px solid #ffeaad;border-radius:11px;box-shadow:0 3px 0 #1b122b80;padding:4px 11px;font-size:clamp(14px,1.9vw,18px);line-height:1.35}\n#who:after{content:\"\";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffeaad}\n#act,.sample{--base:#9a4f25;--rim:#452535;--hi:#fffbd4;background:linear-gradient(#fff5b1,#ffd05d 55%,#ffbf44);border:3px solid var(--rim);border-radius:18px;color:#4b2516;font-weight:900;box-shadow:inset 0 3px var(--hi),inset 0 -4px #87300f27,0 5px var(--base),0 8px var(--rim),0 10px 8px #32142255;text-shadow:0 1px #fff7de;position:relative}\n#act{position:fixed;bottom:var(--lift,23%);right:max(7%,env(safe-area-inset-right));padding:6px 14px;min-width:clamp(98px,15vw,146px);min-height:clamp(53px,8vh,71px);font-size:clamp(21px,3vw,27px)}\n#act:before,#act:after,.sample:before,.sample:after{content:\"\";position:absolute;width:5px;height:5px;background:currentColor;opacity:.55;rotate:45deg;top:calc(50% - 2px);left:11px}\n#act:after,.sample:after{left:auto;right:11px}\n#act:active{box-shadow:inset 0 2px #0002,0 2px var(--rim)}\n@keyframes press{0%,12%,100%{transform:none}5%{transform:translateY(5px);box-shadow:inset 0 2px #0001,0 2px var(--base),0 4px var(--rim)}}\n#act,#stick,#who{z-index:48;touch-action:none}#act{z-index:49;background:linear-gradient(rgb(255 245 177 / 90%),rgb(255 208 93 / 90%) 55%,rgb(255 191 68 / 90%))}#act:active,#act[data-pressed]{background:linear-gradient(#fff5b1,#ffd05d 55%,#ffbf44)}#act{width:clamp(98px,15vw,146px);height:clamp(56px,8vh,72px);padding:2px 8px;line-height:1.13}\n#act small{display:block;font-size:14px}#act:not(:active){animation:press 4s 1.5s infinite}\n#who{position:fixed;pointer-events:none;color:white;transform:translate(-50%,-100%);white-space:nowrap}\n@media(prefers-reduced-motion:reduce){#act:not(:active){animation:none}}\n#jp nav{pointer-events:none}#jp nav button{pointer-events:auto;min-height:42px}#jp nav b{font-size:clamp(13px,1.55cqw,20px)}\n#jp main{height:auto}#jp article{max-height:96%;overflow:auto;touch-action:pan-y;bottom:50%;transform:translate(-50%,50%);box-shadow:0 0 0 200vw #0c173777,0 6px #563325}\n#jp article button{min-height:42px}#jp article div{gap:10px}\n#jp canvas{outline:0}#jp output{max-width:98%;white-space:normal;width:max-content;text-align:center}\n#turn{display:none}@media(orientation:portrait){#turn{display:block;position:fixed;top:9%;width:100%;text-align:center;color:white;z-index:50;pointer-events:none}}\n#act{display:flex;flex-direction:column;align-items:center;justify-content:center}#verb{display:block;line-height:1.25;font-weight:700}#act,#who{font-family:\"Noto Sans CJK KR\",\"Malgun Gothic\",sans-serif}#act small[hidden]{display:none}#act{min-width:0;min-height:0;width:100px;height:46px;font-size:21px;line-height:1;border:2.5px solid #492535;border-radius:14px;box-shadow:inset 0 2px #fffbd4,inset 0 -3px #87300f27,0 3px #a95323,0 5px #452535,0 7px 5px #32142255}#act::before,#act::after{width:4px;height:4px}#act small{font-size:11px;line-height:12px}#act:has(small:not([hidden])) #verb{font-size:18px;line-height:21px}#verb::before{content:'';position:absolute;inset:-7px -6px}#act[data-pressed]{background:linear-gradient(#fff5b1,#ffd05d 55%,#ffbf44)!important}#actionLight{position:fixed;z-index:48;pointer-events:none;width:280px;height:280px}\n#jp article:is(.choice,.quiz,.win){width:min(92%,530px);text-align:center;padding:clamp(10px,2cqw,24px);border-radius:23px}\n#jp article:is(.choice,.quiz) strong{display:inline-block;background:#176966;color:white;border-radius:18px;padding:.25em 1em;font-size:.92em}\n#jp article.quiz strong{background:#674495}\n#jp article.quiz p,#jp article.choice p{font-size:1.08em}\n#jp article:is(.quiz,.choice) div{display:grid;grid-template-columns:1fr;gap:9px}\n#jp article.quiz div{grid-template-columns:1fr 1fr}\n#jp article:is(.choice,.quiz) button{white-space:normal;background:white;color:#213853;border-color:#bc8957;box-shadow:0 3px #c8935c;min-height:44px;padding:.45em}\n#jp article.quiz button{min-height:56px;border-color:#9573b6;box-shadow:0 3px #9573b6}\n#jp article:is(.choice,.quiz) button.cancel{grid-column:1/-1;order:2;background:none;color:#54626d;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:4px;min-height:36px;padding:1px}\n#jp article.win{width:min(85%,320px)}#jp article.win strong{font-size:1.25em}#jp article.win div{justify-content:center}#jp article.win button{width:55%}\n#jp main:has(article:not([hidden])) nav button{pointer-events:none}\n@media(max-height:340px),(max-width:470px){#jp article:is(.quiz,.choice) p{margin:5px 0;font-size:14px}#jp article:is(.choice,.quiz) div{gap:6px}#jp article.quiz button{min-height:42px}}\n</style><div id=\"jp\" hidden><main><canvas width=\"1280\" height=\"720\" tabindex=\"0\" aria-label=\"도쿄 여행\"></canvas><div id=\"jpSpots\"></div><canvas id=\"jpPeople\" width=\"1280\" height=\"720\" aria-hidden=\"true\"></canvas><nav><b></b><button id=\"jpBack\"></button><button id=\"how\">도움말</button></nav><output></output><article hidden role=\"dialog\"><strong></strong><p></p><div></div></article></main></div>\n\n<span hidden id=who></span><button hidden id=act aria-describedby=who><b id=verb></b><small id=key>Space</small></button><div id=stick hidden><i></i></div>\n";
 
 const menuStyle=document.createElement('style');menuStyle.textContent="button.travelTool.newMemory{position:relative}button.travelTool.newMemory:after{content:'';position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;border:2px solid #fff7dc;background:#e83635;box-shadow:0 1px 3px #603521}#field #tools button.travelTool,#jp nav button.travelTool,#field #personal button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;min-width:0;width:auto;height:auto;margin:0;padding:5px 10px;border-radius:14px;border:2px solid #71452d;background:linear-gradient(#fffdf0,#ffe8b2);color:#302238;font:bold clamp(13px,1.7vw,18px)/1.2 system-ui;box-shadow:0 3px #56342b;white-space:nowrap;pointer-events:auto}\nbutton.travelTool svg,#field #personal button svg{width:clamp(24px,3vw,34px);height:clamp(24px,3vw,34px);flex:none}\n#field #personal .fs svg{fill:none;stroke:currentColor;stroke-width:2}\n#field #tools button#pack,#jp nav button#pack{background:linear-gradient(#fff2a3,#ffc254)}\n#field #tools button:active,#jp nav .travelTool:active{transform:translateY(2px)}\n#jp main:has(article:not([hidden])) nav .travelTool,#jp nav:has(#how[hidden]) button.travelTool{display:none}\n@media(max-width:760px),(max-height:460px){\n#field #tools button.travelTool,#jp nav button.travelTool{padding:4px 7px;gap:3px;font-size:13px;min-height:38px}\n#jp nav{gap:4px}\n}\n@media(max-width:680px){#field #hud{flex-wrap:wrap;max-width:54%;gap:4px}#field #hud b{width:max-content;max-width:100%;white-space:normal}#field #hud button{padding:7px;font-size:12px}}\n";ui.append(menuStyle)
 const props=new Image()
@@ -2535,43 +2535,59 @@ let cameraX=0
 function trackStreet(){
  cameraX=room===1?Math.max(0,Math.min(640,X-640)):0
 }
-let anchor=null,resume=null
+// One shared, pointer-transparent burst. Use the same screen anchor as the action.
+const glowCanvas=document.createElement('canvas')
+glowCanvas.id='actionLight'
+glowCanvas.width=glowCanvas.height=280
+glowCanvas.hidden=true
+glowCanvas.setAttribute('aria-hidden','true')
+ui.append(glowCanvas)
+const glowContext=glowCanvas.getContext('2d')
+let born=null,pressId=null
+function endBurst(){
+ born=null
+ glowCanvas.hidden=true
+ act.style.background=''
+}
+function paintBurst(f){
+ const g=glowContext
+ g.clearRect(0,0,280,280)
+ let h=1-(1-f)**2.45,rad=6+62*h,alpha=Math.min(1,(1-f)*1.55)
+ act.style.background='radial-gradient(ellipse '+(9+88*h)+'px '+(7+51*h)+'px at center,rgba(255,255,238,'+(.98*(1-f)**2+0.01)+'),rgba(255,251,167,'+(.78*(1-f))+') 45%,transparent 100%),linear-gradient(#fff5b1e6,#ffd05de6 55%,#ffbf44e6)'
+ g.save();g.translate(140,140)
+ let halo=g.createRadialGradient(0,0,0,0,0,rad+18)
+ halo.addColorStop(0,'#ffffcd');halo.addColorStop(.49,'#ffea68ac');halo.addColorStop(1,'#ffc72800')
+ g.globalAlpha=alpha;g.fillStyle=halo;g.fillRect(-140,-140,280,280)
+ g.shadowColor='#ffae00';g.shadowBlur=8
+ function ring(r,w,color){g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.lineWidth=w;g.strokeStyle=color;g.stroke()}
+ ring(rad,8*(1-f)+1,'#ffce3c70');ring(rad,3.5*(1-f)+.4,'#ffffdd')
+ ring(rad*.82,1.5*(1-f),'#fffdddb0')
+ for(let i=0;i<14;i++){
+ let a=i*2*Math.PI/14+.16+.067*Math.sin(i*74),r=rad+(6+10*(.5+.5*Math.sin(i*43)))*h,s=(2.4+1.6*Math.sin(2*i))*(1-f**1.5)
+ g.save();g.rotate(a);g.translate(r,0);g.shadowBlur=6;g.fillStyle='#fffef0';g.beginPath()
+ if(i%3){g.ellipse(0,0,1.5*s,s,0,0,Math.PI*2)}
+ else {let q=s*2.4;g.moveTo(-q,0);g.quadraticCurveTo(0,0,0,-q);g.quadraticCurveTo(0,0,q,0);g.quadraticCurveTo(0,0,0,q);g.quadraticCurveTo(0,0,-q,0)}
+ g.fill();g.restore()
+ }
+ g.restore()
+}
 function place(airport=false){
  if(!target)return
- if(!anchor)anchor=pad?{x:pad.x,y:pad.y}:{fixed:true}
- const w=act.offsetWidth,h=act.offsetHeight,W=innerWidth,H=innerHeight
- const bars=airport?[...(lesson?[coach,skipGuide]:[]),...document.querySelectorAll('#hud,#tools,#boarding:not([hidden])'),who].map(n=>n.getBoundingClientRect()):['nav b','#how','#who','#pack','#globe'].map(q=>ui.querySelector(q).getBoundingClientRect())
- const viewport=(airport?cv:c).getBoundingClientRect()
- if(airport){
- for(const obj of [{x,y},target]){
- const [cx,cy]=hallPoint(obj)
- bars.push({left:cx-45*sc,right:cx+45*sc,top:cy-140*sc,bottom:cy})
+ if(pressId===null){
+  const r=(airport?cv:c).getBoundingClientRect()
+  const [cx,head]=airport?hallPoint({x,y:y-120}):[r.left+(X-cameraX)*r.width/1280,r.top+(Y-141)*r.height/720]
+  const left=clamp(cx-50,r.left+10,r.right-110),top=clamp(head-64,r.top+10,r.bottom-64)
+  Object.assign(act.style,{left:left+'px',top:top+'px',right:'auto',bottom:'auto'})
+  if(born!==null){
+   glowCanvas.style.left=left-90+'px'
+   glowCanvas.style.top=top-117+'px'
+  }
  }
- }else for(const [xx,yy] of [[X,Y],[target.x,target.y]]){
- let cx=viewport.left+(xx-cameraX)*viewport.width/1280,cy=viewport.top+yy*viewport.height/720
- bars.push({left:cx-45*viewport.width/1280,right:cx+45*viewport.width/1280,top:cy-145*viewport.height/720,bottom:cy})
- }
- const {x:a,y:b}=anchor
- const margin=10,limit=viewport.right-w-margin,maxY=viewport.bottom-h-18,minX=viewport.left+margin,minY=viewport.top+margin
- let candidates=[[a-w/2,Math.min(b-76,(pad?.fy??b)-36)-h],[a+72,b-h/2],[a-72-w,b-h/2],[a-w/2,b+70]]
- let firstY=candidates[0][1]
- candidates.splice(1,0,[a-w*1.17,firstY],[a+w*.17,firstY])
- if(anchor.fixed)candidates=[[limit-14,maxY-12],[minX+14,maxY-12],[(W-w)/2,maxY]]
- if(resume?.o===target)candidates=[[resume.x,resume.y]]
- resume=null
- let chosen,low=Infinity
- const finger=pad&&[pad.fx??pad.x,pad.fy??pad.y]
- for(let [xx,yy] of candidates){
-  let l=clamp(xx,minX,limit),top=clamp(yy,minY,maxY)
-  let score=0
-  for(let z of bars)if(l<z.right+5&&l+w>z.left-5&&top<z.bottom+9&&top+h+10>z.top)score+=2000
-  function gap(px,py){return Math.hypot(px-clamp(px,l,l+w),py-clamp(py,top,top+h+9))}
-  if(!anchor.fixed)score+=Math.max(0,59-gap(a,b))*10
-  if(finger)score+=Math.max(0,23-gap(...finger))*6
-  if(score<low){low=score;chosen=[l,top]}
-  if(!score)break
- }
- Object.assign(act.style,{left:chosen[0]+'px',top:chosen[1]+'px',right:'auto',bottom:'auto'})
+ if(born===null)return
+ const age=(performance.now()-born)/600
+ if(age>=1||reduced.matches){endBurst();return}
+ glowCanvas.hidden=false
+ paintBurst(age)
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const arrowPath=new Path2D('M5 43L42 22L79 43L79 54L42 34L5 54Z M13 20L42 4L71 20V29L42 14L13 29Z')
@@ -2619,10 +2635,16 @@ const objects=menus.map((items,r)=>items.map(([x,y,name,fn,npc],i)=>{
  const [px,py,verb,kind,a,b,d]=defs[r]?.[i]||[]
  return {item:items[i],name:name.replace(/^[^가-힣]+| →$/g,''),fn,npc,verb:npc?'대화':verb,kind,a,b,d,get x(){return npc?this.item[0]:px},get y(){return npc?npc.feet:py}}
 }))
-function reset(){pad=null;stick.hidden=true;stick.firstChild.style.transform='';held.clear()}
+function reset(){releasePress();pad=null;stick.hidden=true;stick.firstChild.style.transform='';held.clear()}
 function stop(){reset();moving=false}
-function clearTarget(){act.style.filter='';target=anchor=null;act.hidden=who.hidden=true}
-window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);window.addEventListener('resize',()=>{resume=null;stop();clearTarget()})
+function releasePress(){
+ pressId=null;pressed=null;delete act.dataset.pressed
+}
+function clearTarget(){
+ if(!target&&act.hidden)return
+ releasePress();endBurst();act.style.filter='';target=null;act.hidden=who.hidden=true
+}
+window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);window.addEventListener('resize',()=>{stop();clearTarget()})
 function update(){
  hint.hidden=!riding(room)
  if(riding(room))hint.textContent='출발 준비 중…'
@@ -2635,9 +2657,9 @@ el.addEventListener('pointerup',e=>{if(outside&&outside.pointerId===e.pointerId&
 q('#how').onclick=()=>ask('일본 산책','빈 곳을 누른 채 밀거나 방향키로 걸어요. 빛나는 대상은 금색 버튼이나 Space로 선택해요. 돌아갈 때는 길가의 이정표를 찾아요. 후지산행 버스는 벚꽃 거리 지하철역 왼쪽에 있어요.',[['계속 걷기'],['여행자 변경',changeTraveler]])
 function use(o){
  if(!o||o!==target)return
- if(el.hidden){resume={o,x:act.offsetLeft,y:act.offsetTop};stop();clearTarget();useHall(o);return}
+ if(el.hidden){stop();clearTarget();useHall(o);return}
  if(scene||!panel.hidden||riding(room))return
- resume={o,x:act.offsetLeft,y:act.offsetTop};stop();clearTarget();c.focus();o.fn()
+ stop();clearTarget();c.focus();o.fn()
  if(o.npc?.meeting&&!panel.hidden){
   const a=o.npc.meeting
  pendingMeeting=()=>{
@@ -2648,8 +2670,19 @@ function use(o){
  }
 
 }
-act.onpointerdown=()=>pressed=target
-act.onclick=e=>use(e.detail?pressed:target)
+act.onpointerdown=e=>{
+ if(!target||pressId!==null||e.button!==0)return
+ pressed=target;pressId=e.pointerId;act.dataset.pressed=''
+ act.setPointerCapture(e.pointerId)
+}
+act.onpointercancel=act.onlostpointercapture=e=>{if(e.pointerId===pressId)releasePress()}
+act.onpointerup=e=>{
+ if(e.pointerId!==pressId)return
+ const o=pressed,r=act.getBoundingClientRect()
+ releasePress()
+ if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-7&&e.clientY<=r.bottom+7)use(o)
+}
+act.onclick=e=>{if(!e.detail)use(target)}
 function move(dt){
  if(scene||!panel.hidden)return
  const key=(a,b)=>+(held.has('Key'+a)||held.has('Arrow'+b))
@@ -2670,16 +2703,15 @@ function selectTarget(){
  chooseNear(objects[room],o=>Math.hypot(X-o.x,Y-o.y))
 }
 function chooseNear(list,dist){if(!list.length){clearTarget();return}
+ if(pressId!==null&&list.includes(pressed)&&dist(pressed)<=152)return
  let best=list.reduce((a,b)=>dist(a)<=dist(b)?a:b)
  if(target&&dist(target)<=152&&dist(target)<dist(best)+14)best=target
  if(dist(best)>(best===target?152:140))best=null
- $('key').hidden=lesson?byTouch:touch
- if(resume?.o!==best)resume=null;if(best===target)return
- const switched=!!target
+ $('key').hidden=byTouch
+ if(best===target)return
  clearTarget();if(!best)return
  target=best;act.hidden=who.hidden=false;who.textContent=best.name;$('verb').textContent=best.verb
- act.getAnimations().forEach(a=>a.currentTime=0)
- if(switched&&!reduced.matches)act.animate([{opacity:0,scale:'.94'},{opacity:1,scale:'1'}],{duration:140,easing:'ease-out'})
+ born=reduced.matches?null:performance.now()
 }
 const traces={
 '6-0':[0,0,'M579 466V315Q579 305 589 305H668Q678 305 678 315V466Q678 470 674 470H583Q579 470 579 466Z',628,305],
@@ -2751,9 +2783,9 @@ function paint(t){
  who.style.left=clamp(r.left+x*r.width/1280,r.left+who.offsetWidth/2+4,r.right-who.offsetWidth/2-4)+'px'
  let labelY=Math.max(r.top+who.offsetHeight+3,r.top+y*r.height/720-7)
  if(room===12&&shape){let bar=q('nav').getBoundingClientRect();labelY=Math.max(labelY,bar.bottom+who.offsetHeight+6)}
- who.style.top=labelY+'px';if(!anchor)place()
+ who.style.top=labelY+'px';place()
 }
-function enter(n,fromShop=false){resume=null;if(n===17)return leave()
+function enter(n,fromShop=false){if(n===17)return leave()
  if(scene)finish();stop();clearTarget();back.hidden=!riding(n);q("#how").hidden=riding(n)
  actors.clearRect(0,0,1280,720)
  const previous=room
@@ -2897,7 +2929,7 @@ function render(t){
 
 function leave(){
  if(scene)finish()
- stop();clearTarget();resume=null;cancelAnimationFrame(raf);panel.hidden=true;el.hidden=true;clearArt(true);finishJapan()
+ stop();clearTarget();cancelAnimationFrame(raf);panel.hidden=true;el.hidden=true;clearArt(true);finishJapan()
 }
 function startTokyo(){
  if(!isHnd()||fly||!el.hidden)return
@@ -2905,7 +2937,7 @@ function startTokyo(){
 }
 startTokyo.sign=(context,obj,lit)=>{let old=target;target=lit?obj:null;drawProp(obj,context);target=old}
 startTokyo.pauseHall=()=>{if(el.hidden){stop();clearTarget();near=-1}}
-startTokyo.resetHall=()=>{resume=null;touchedWalk=false;startTokyo.pauseHall()}
+startTokyo.resetHall=()=>{touchedWalk=false;startTokyo.pauseHall()}
 startTokyo.hideHall=()=>{if(el.hidden&&target)clearTarget()}
 startTokyo.direction=()=>pad
 startTokyo.hallTarget=list=>{
@@ -2921,7 +2953,7 @@ startTokyo.hallLabel=()=>{
   if(lx+width/2>b.left&&lx-width/2<b.right&&ly-height<b.bottom+6)ly=b.bottom+height+6
  }
  who.style.left=lx+'px';who.style.top=ly+'px'
- if(!anchor)place(true);act.style.filter=lesson?'drop-shadow(0 0 6px #ffda18) drop-shadow(0 0 2px white)':''
+ place(true);act.style.filter=lesson?'drop-shadow(0 0 6px #ffda18) drop-shadow(0 0 2px white)':''
 }
 
 addTools(q('nav'),true)
