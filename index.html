@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff" as="font" type="font/woff" crossorigin><title>두근두근 세계여행 · 인천공항 마을 0.13.1</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff" as="font" type="font/woff" crossorigin><title>두근두근 세계여행 · 인천공항 마을 0.13.2</title>
 <meta name="description" content="인천공항에서 출발해 세계 곳곳의 친구들을 만나 보세요. 도쿄의 벚꽃 거리부터 교토의 찻집, 후지산까지 직접 여행할 수 있어요!">
 <link rel="canonical" href="https://jowon3135-creator.github.io/orbit-7q4m9k/">
 <meta property="og:type" content="website">
@@ -1427,19 +1427,33 @@ function guideHint(){
  }
  if(coach.textContent!==msg)coach.textContent=msg
 }
+// Shade the background first. Each actor and its highlight then share one depth.
+const lessonShade='rgba(5,9,17,.62)'
+const shadedFrames=new WeakMap()
+function shadedFrame(image,sx,sy,w,h){
+ let frame=shadedFrames.get(image)
+ if(!frame){
+  const canvas=document.createElement('canvas')
+  canvas.width=w;canvas.height=h
+  frame={canvas,g:canvas.getContext('2d')}
+  shadedFrames.set(image,frame)
+ }
+ if(frame.sx!==sx||frame.sy!==sy){
+  const g=frame.g
+  g.clearRect(0,0,w,h)
+  g.drawImage(image,sx,sy,w,h,0,0,w,h)
+  g.globalCompositeOperation='source-atop'
+  g.fillStyle=lessonShade;g.fillRect(0,0,w,h)
+  g.globalCompositeOperation='source-over'
+  frame.sx=sx;frame.sy=sy
+ }
+ return frame.canvas
+}
 function focusLesson(){
  guideHint()
- if(!lesson||!talk.hidden||showingGift)return
- const path=lesson==='desk'?terminalCache?.paths?.[1]:lesson==='enter'?scenery[2]:lesson==='shop'?scenery[1]:lesson==='guide'||lesson==='finish'?outline:null
- ctx.save()
- const mask=new Path2D()
- mask.rect(-100,-100,1900,1300)
- if(path)mask.addPath(path)
- ctx.fillStyle='rgba(5,9,17,.62)';ctx.fill(mask,'evenodd')
- if(path)light(path)
- if(lesson==='friend')drawFriends(coords[1][1]>y,1)
- if(lesson==='leave')drawAirportSign(ctx,plazaSign,true)
- ctx.restore()
+ if(!lesson||!talk.hidden||showingGift)return false
+ ctx.save();ctx.fillStyle=lessonShade;ctx.fillRect(0,0,1586,992);ctx.restore()
+ return true
 }
 function meetLouis(){
  const d=friendDB.roster.get('F0002'),sid=friendDB.stories(d.fid,'intro')[0].id
@@ -1507,8 +1521,8 @@ function interact(i){
  if(lesson==='guide')return meetMinji()
  say('안내원 민지',minjiTalk('help'),[['둘러볼게요'],['기념품 가게',()=>travel(1)],[inside?'노선 보기':'공항으로 들어가기',()=>inside?directory():travel(2)]])
 }
-function drawFriends(front,only=-1){
- coords.forEach(([u,v],j)=>{if(only>=0&&only!==j)return
+function drawFriends(front,dim){
+ coords.forEach(([u,v],j)=>{
  if((v>y)!==front)return
  ctx.fillStyle='#44234b50';ctx.beginPath();ctx.ellipse(u-6,v,33,10,0,0,7);ctx.fill()
  const r=walkers[j]
@@ -1516,11 +1530,14 @@ function drawFriends(front,only=-1){
  if(!d.img.naturalWidth)return
  const frame=r.move?2+Math.floor(r.step*d.fps)%4:Math.floor(performance.now()/950+j*.77)%2
  ctx.save();ctx.translate(u,v);ctx.scale(r.move?r.sign:x<u?-1:1,1)
- if(only===j||near===j+3){
+ const lit=dim?stages[lesson]?.[0]===j+3:near===j+3
+ if(lit){
  ctx.save();ctx.shadowColor='#ffe353';ctx.shadowBlur=6
  for(let k=0;k<8;k++){ctx.shadowOffsetX=Math.cos(k*Math.PI/4)*4;ctx.shadowOffsetY=Math.sin(k*Math.PI/4)*4;ctx.drawImage(d.img,frame*192,0,192,256,-48,-126,96,128)}
  ctx.restore()}
- ctx.drawImage(d.img,frame*192,0,192,256,-48,-126,96,128);ctx.restore()
+ if(dim&&!lit)ctx.drawImage(shadedFrame(d.img,frame*192,0,192,256),-48,-126,96,128)
+ else ctx.drawImage(d.img,frame*192,0,192,256,-48,-126,96,128)
+ ctx.restore()
  })
 }
 
@@ -1603,15 +1620,18 @@ function paint(t){
  if(!sceneWait.hidden)sceneWait.hidden=true
  ctx.drawImage(inside?terminalLayer(background,trip.at):background,0,0)
  if(route.length){const [u,v]=route.at(-1);drawWalkTarget(ctx,u,v)}
- groundArt(false);drawFriends(false)
+ const dim=focusLesson()
+ groundArt(false,dim);drawFriends(false,dim)
 
  ctx.fillStyle='#39233954';ctx.beginPath();ctx.ellipse(x-8,y-3,35,10,0,0,7);ctx.fill()
  ctx.save();ctx.translate(x,y);if(dir>4)ctx.scale(-1,1)
  const frame=motion?1+Math.floor(steps/30)%4:0
- if(atlas.naturalWidth)ctx.drawImage(atlas,frame*140,((girl?5:0)+Math.min(dir,8-dir))*160,140,160,-53,-120-(frame&&frame%2===0?3:0),106,122)
+ const row=((girl?5:0)+Math.min(dir,8-dir))*160,top=-120-(frame&&frame%2===0?3:0)
+ if(dim)ctx.drawImage(shadedFrame(atlas,frame*140,row,140,160),-53,top,106,122)
+ else ctx.drawImage(atlas,frame*140,row,140,160,-53,top,106,122)
  ctx.restore()
- groundArt(true);drawFriends(true)
- tokyo.hallLabel();focusLesson()
+ groundArt(true,dim);drawFriends(true,dim)
+ tokyo.hallLabel()
 }
 </script>
 <style>
@@ -2810,7 +2830,7 @@ sheet.onload=()=>{
  sheet.onload=null;sheet.removeAttribute('src')
 }
 function prepareSigns(){if(!sheet.src&&!signs.size)sheet.src='travel-media-v3/art/deec98417659.webp'}
-function drawAirportSign(g,o,lit){
+function drawAirportSign(g,o,lit,dim){
  const code=signCodes[trip.at]
  if(code==='HND')return tokyo.sign(g,o,lit)
  const art=signs.get(code)
@@ -2818,14 +2838,15 @@ function drawAirportSign(g,o,lit){
  const {canvas,mid,line,bottom}=art
  g.save();g.translate(o.x,o.y)
  g.fillStyle='#30213844';g.beginPath();g.ellipse(-3,-3,87,9,0,0,7);g.fill()
- const paint=()=>g.drawImage(canvas,-mid*.38,-bottom*.38,512*.38,512*.38)
+ const source=dim&&!lit?shadedFrame(canvas,0,0,512,512):canvas
+ const paint=()=>g.drawImage(source,-mid*.38,-bottom*.38,512*.38,512*.38)
  if(lit){
   g.shadowColor='#ffe32d';g.shadowBlur=10
   for(let i=0;i<4;i++){g.shadowOffsetX=3*Math.cos(i*1.57);g.shadowOffsetY=3*Math.sin(i*1.57);paint()}
   g.shadowOffsetX=g.shadowOffsetY=g.shadowBlur=0
  }
  paint()
- g.fillStyle='#fff6d1';g.textAlign='center';g.textBaseline='middle';g.font='900 25px system-ui'
+ g.fillStyle=dim&&!lit?'#646358':'#fff6d1';g.textAlign='center';g.textBaseline='middle';g.font='900 25px system-ui'
  g.fillText('← '+o.a,0,(line-bottom)*.38,110)
  g.restore()
 }
@@ -2849,15 +2870,31 @@ const scenery=[outline,new Path2D('M1322 335L1352 316L1507 341L1498 354L1485 366
 function light(path){
  ctx.save();ctx.lineJoin='round';ctx.shadowBlur=10;ctx.shadowColor='#ffbe2a';ctx.strokeStyle='#ffdb42bb';ctx.lineWidth=8;ctx.stroke(path);ctx.strokeStyle='#fffad0';ctx.lineWidth=3;ctx.stroke(path);ctx.restore()
 }
-function groundArt(front){
- if(!inside&&front===(y<570)){
-  if(near===0)light(outline)
-  if(front){ctx.save();ctx.clip(outline);ctx.drawImage(bg,0,0,1586,992);ctx.restore()}
+function groundArt(front,dim){
+ const id=dim?stages[lesson]?.[0]:near
+ // Minji is painted into the plaza. Restore her silhouette if she is in
+ // front of the traveler or needs to show through the tutorial shade.
+ if(!inside&&front===(y<airportObjects[0].y)){
+  if(front||(dim&&id===0)){
+   ctx.save();ctx.clip(outline)
+   ctx.drawImage(bg,0,0,1586,992)
+   if(dim&&id!==0){ctx.fillStyle=lessonShade;ctx.fillRect(0,0,1586,992)}
+   ctx.restore()
+  }
+  if(id===0)light(outline)
  }
- if(hasExit()&&front===(y<865))drawAirportSign(ctx,isHnd()?jpStation:plazaSign,near===exitIndex)
- if(!front&&near>=0&&near<3){
-  if(inside){const path=terminalCache?.paths?.[near];if(path)light(path)}
-  else if(near>0)light(scenery[near])
+ if(hasExit()&&front===(y<plazaSign.y))drawAirportSign(ctx,isHnd()?jpStation:plazaSign,id===exitIndex,dim)
+ if(id>=0&&id<3&&(inside||id!==0)){
+  const shape=inside?terminalCache?.paths?.[id]:scenery[id]
+  // Fixed scenery is part of the background. Use its floor anchor during
+  // the tutorial and preserve the ordinary proximity behavior otherwise.
+  if(!shape||front!==(dim&&y<airportObjects[id].y))return
+  if(dim){
+   ctx.save();ctx.clip(shape)
+   ctx.drawImage(inside?terminalCache.canvas:bg,0,0,1586,992)
+   ctx.restore()
+  }
+  light(shape)
  }
 }
 let airportObjects=[]
