@@ -1,0 +1,190 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>두근두근 세계여행 · 내 방</title>
+<meta name="robots" content="noindex,nofollow">
+<script>if(!window.frameElement?.journey)location.replace('../')</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="journal.css"><link rel="preload" as="font" type="font/woff2" href="../jua.woff2" crossorigin><link rel="stylesheet" href="shelf.css"><link rel="preload" href="letter.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="call.css"><link rel="icon" href="objects/phone.png"><link rel="stylesheet" href="mobile.css"></head>
+<body>
+<main id="game">
+<canvas id="room" onclick="void 0" width="1672" height="941" aria-label="내 방. 방향키나 화면을 밀어서 움직여요."></canvas>
+<canvas id="player" width="1672" height="941" aria-hidden="true"></canvas>
+<canvas id="glow" width="280" height="280" hidden></canvas>
+<button id="act" hidden><b></b><small>Space</small></button>
+<div id="stick" hidden><i></i></div>
+<span id="deskStatus" role="status" hidden></span>
+<button id="mobileKey" aria-label="스마트폰" hidden>
+ <span class="miniDisplay"><span class="miniEar"></span><i><svg><use href="#handIcon"/></svg></i></span>
+ <b hidden id="missCount"></b><svg id="keySilent" hidden><use href="#offIcon"/></svg>
+</button>
+<div id="tokyoLabel" hidden>도쿄 벚꽃 거리</div>
+</main>
+<div id="layer" hidden>
+<article id="story" role="dialog" aria-labelledby="heading" aria-modal="true" hidden>
+<div class="portrait"><canvas width="168" height="168" id="icon"></canvas></div>
+<div class="copy" aria-live="polite"><header><h2 id="heading"></h2><div id="dots"></div></header>
+<p id="line"></p></div><button id="next" class="green">다음</button>
+</article>
+<section id="display" role="dialog" aria-modal="true" aria-labelledby="displayName" hidden>
+ <header class="rail"><div class="railLeft"><span id="counter"></span></div><h2 id="displayName"></h2><button id="leaveEditor" class="close">닫기 ×</button></header>
+ <div class="spread">
+  <div class="stage"><div id="mount"></div></div>
+  <div class="album">
+   <header><h3><span id="owned"></span> <small id="pageNo"></small></h3><span id="legend">✓ 전시 중</span></header>
+   <div class="catalog" id="catalog"></div>
+   <div class="pager"><button id="pagePrev" aria-label="이전 쪽">‹</button><span id="pages"></span><button id="pageNext" aria-label="다음 쪽">›</button></div>
+  </div>
+ </div>
+ <footer id="bar">
+  <span id="dragHint" role="status" hidden>여기서 놓으면 전시에서 내려요.</span>
+  <span id="helpLine" aria-live="polite"></span>
+  <div class="commands">
+   <button id="zoom" hidden>크게 보기</button>
+   <button id="removeOne" hidden>내리기</button>
+   <button id="undo" aria-label="되돌리기" title="되돌리기" disabled><svg viewBox="0 0 24 24"><path d="M9 3L3 9l6 6M4 9h10a6 6 0 1 1 0 12h-4"/></svg></button>
+  </div>
+ </footer>
+</section>
+<div id="inspect" hidden>
+ <div role="dialog" aria-modal="true" aria-label="크게 보기" class="print">
+  <canvas id="magnified" width="840" height="840"></canvas><h2 id="caption"></h2><button id="shut" class="close">닫기 ×</button>
+ </div>
+</div>
+<section id="computer" aria-label="기행문 쓰기" role="dialog" aria-modal="true" hidden>
+ <div id="monitor">
+  <header class="jTitle"><h2><i data-art="pen"></i>기행문 쓰기</h2>
+   <button id="createDoc">＋ 새 글</button><button id="myDocs"><i data-art="folder"></i>내 글</button>
+   <button id="pcOff" class="jClose" aria-label="컴퓨터 닫기">×</button>
+  </header>
+  <div id="desktop">
+   <canvas id="scenery" width="480" height="230" aria-hidden="true"></canvas>
+   <aside id="albumSide">
+    <button id="photoStack" aria-label="여행 사진 고르기"></button>
+    <button id="albumOpen"><span>사진 고르기</span> <small id="photoNum"></small></button>
+   </aside>
+   <div id="stationery">
+    <div class="lineTitle"><input id="essayTitle" maxlength="60" aria-label="제목" placeholder="제목을 써 주세요" autocomplete="off"><button id="inspire"><i data-art="bulb"></i>글감</button><button id="endInput" class="jGold">입력 완료</button></div>
+    <div class="fields"><button type="button" id="place" aria-haspopup="dialog" aria-label="여행지 고르기"><i data-art="pin"></i><span id="placeLabel">여행지 고르기</span></button><label class="cal"><i data-art="day"></i><span id="koDate"></span><input type="date" id="dateWritten" aria-label="작성 날짜"></label></div>
+    <textarea id="prose" aria-label="기행문 내용" placeholder="여행에서 가장 기억에 남는 일을 써 보세요." spellcheck="true"></textarea>
+    <small id="lengthNote"></small>
+   </div>
+  </div>
+  <footer id="jTools"><span id="statusText" role="status"></span>
+   <button id="proof">미리 보기</button><button id="finish" class="jGold"><i data-art="book"></i>책장에 저장</button>
+  </footer>
+ </div>
+ <div id="chin"><b></b><i></i></div>
+</section>
+<div id="jShade" hidden>
+ <section id="jBox" role="dialog" aria-modal="true" aria-labelledby="jLabel">
+  <header class="jTitle"><h2 id="jLabel"></h2><button class="jClose" id="jBack" aria-label="닫기">×</button></header>
+  <div id="jContent"></div><footer id="jActions"></footer>
+ </section>
+</div>
+<section id="peek" class="box" role="dialog" aria-modal="true" hidden>
+<header><h2 id="label"></h2><button class="close">닫기 ✕</button></header>
+<canvas id="large" width="850" height="440"></canvas><p id="extra"></p>
+<button id="exit" class="green" hidden>공항으로 출발</button>
+</section>
+</div>
+<div id="outside" hidden><div class="box"><h2>집 밖으로 나왔습니다.</h2><button class="green" id="return">집에 다시 들어가기</button></div></div>
+<div id="loading">방을 준비하고 있어요…</div>
+<div id="library" hidden>
+ <section id="rack" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+  <canvas class="timber" width="1600" height="960"></canvas>
+  <header class="rackHeader">
+   <div id="howMany"><span class="bookGlyph"></span><span id="volumeCount">0권</span></div>
+   <h1 id="libTitle">나의 기행문 책장</h1><p id="shelfHint"></p>
+   <button class="shutShelf" type="button" aria-label="책장 닫기">×</button>
+  </header>
+  <div class="shelves"></div>
+  <footer class="baseboard">
+
+   <div class="options" role="group" aria-label="새 책 진열">
+    <button id="shelve" hidden><i aria-hidden="true"></i>책꽂이에 넣기</button>
+   </div>
+   <div class="shelfNav">
+    <button id="previousBay" aria-label="이전 책장">‹</button>
+    <span id="bayCount" aria-live="polite"></span>
+    <button id="nextBay" aria-label="다음 책장">›</button>
+   </div>
+   <div class="options" role="group" aria-label="기행문 순서">
+    <button id="newFirst" aria-pressed="true">최신순</button>
+    <button id="oldFirst" aria-pressed="false">오래된순</button>
+   </div>
+  </footer>
+ </section>
+ <div id="readingDesk" hidden role="dialog" aria-modal="true" aria-label="기행문 읽기">
+  <div id="binding">
+   <div id="rightPage"></div>
+   <div id="hinge"><div id="hardback"></div><div id="leftPage"></div></div>
+   <div id="leaf" hidden><div class="recto"></div><div class="verso"></div></div>
+  </div>
+  <nav class="readerTools" aria-label="책 조작">
+   <button id="putBack">다시 꽂기</button>
+   <div class="pagination">
+    <button id="earlier" aria-label="이전 쪽">‹</button><span id="folio" aria-live="polite"></span><button id="later" aria-label="다음 쪽">›</button>
+   </div>
+   <button id="readNow">펼쳐 읽기</button>
+  </nav>
+ </div>
+ <div id="photoView" role="dialog" aria-label="사진 크게 보기" aria-modal="true" hidden></div>
+</div>
+<script src="objects.js"></script><script src="art.js"></script><script src="display.js"></script><script src="home.js"></script><script src="artwork.js"></script><script src="export.js"></script><script src="stops.js"></script><script src="journal.js"></script>
+<script src="shelf.js"></script><dialog id="handset" aria-label="주니와 영상 통화">
+ <div id="device">
+  <div class="glass">
+   <section id="ring">
+    <div class="sky"></div>
+    <div class="sys"><time id="walltime"></time><svg viewBox="0 0 55 16"><path d="M2 13v-2m5 2V8m5 5V5m5 8V2"/><rect x="28" y="2" width="22" height="12" rx="3" stroke-width="1.6"/><path d="M53 7v2"/><rect x="30" y="4" width="16" height="8" rx="1" fill="currentColor" stroke="none"/></svg></div>
+    <div class="videoLabel"><svg viewBox="0 0 26 20"><rect x="1" y="3" width="16" height="14" rx="3"/><path d="M18 7l7-4v14l-7-4z"/></svg>영상 통화</div>
+    <h2 id="incomingName"></h2>
+    <div class="caller"><div class="friend"></div><i></i><b></b></div>
+    <div class="pick">
+     <button id="decline"><i class="red"><svg><use href="#handIcon"/></svg></i>거절</button>
+     <button id="answer" autofocus><i class="jade"><svg><use href="#handIcon"/></svg></i>받기</button>
+    </div>
+    <button class="silence"><svg><use href="#bellIcon"/></svg><span>소리 켜짐</span></button><div class="homebar"></div>
+   </section>
+   <section id="connected" hidden>
+    <div id="feed">
+     <div id="friendFace" class="friend"></div>
+     <div id="clockBadge"><i></i><time>00:00</time></div>
+     <canvas id="meCam" width="200" height="220" aria-label="내 캐릭터"></canvas>
+     <button id="hang" class="red" aria-label="통화 종료"><svg><use href="#handIcon"/></svg></button>
+    </div>
+    <div id="conversation">
+     <div class="nameRow"><span><span id="screenName"></span> <i class="wave"><b></b><b></b><b></b><b></b><b></b></i></span><div id="beats"></div></div>
+     <p id="speech" aria-live="polite"></p>
+     <div id="replies"></div>
+    </div>
+   </section>
+   <div id="hangConfirm" hidden>
+    <section><p>통화를 마칠까?</p><button id="stay">계속 통화</button><button id="endCall">통화 종료</button></section>
+   </div>
+   <div class="lens"></div>
+  </div>
+  <div class="echo echoL"><i></i><b></b></div><div class="echo echoR"><i></i><b></b></div>
+ </div>
+</dialog>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+ <symbol id="handIcon" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M4 3q4-3 6 0l3 6q1 2-1 4l-2 1q3 6 9 8l2-3q1-2 4 0l5 3q2 2-1 6c-2 3-6 3-11 1C10 26 4 19 2 11 1 8 1 5 4 3Z"/></symbol>
+</defs></svg>
+<div id="callToast" role="status" hidden></div>
+<svg aria-hidden="true" style="position:fixed;width:0;height:0"><defs>
+ <symbol id="bellIcon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 2v2M5 11a7 7 0 0 1 14 0c0 4 2.4 4.5 2.4 6.5H2.6C2.6 15.5 5 15 5 11M10 21q2 2 4 0"/></symbol>
+ <symbol id="offIcon" viewBox="0 0 24 24"><path d="M12 2v2M10 4.3a7 7 0 0 1 9 6.7M5.6 8Q5 9 5 11c0 4-2.4 4.5-2.4 6.5H15M10 21q2 2 4 0M2 2l20 20"/></symbol>
+</defs></svg>
+<dialog id="mobileMenu" aria-label="스마트폰">
+ <div class="mobileGlass">
+  <div class="sunset">
+   <div class="notch"></div>
+   <div id="dateStamp"></div><time id="phoneTime"></time>
+   <button class="silence"><svg><use href="#bellIcon"/></svg><span>소리 켜짐</span></button>
+  </div>
+  <div class="callsPane">
+   <header><h2>최근 통화</h2><button id="phoneBack" aria-label="스마트폰 닫기">×</button></header>
+   <div id="callScroll" tabindex="0"></div>
+  </div>
+ </div>
+</dialog>
+<script src="../stories.js"></script><script src="../calls.js"></script><script src="phone.js"></script></body></html>
