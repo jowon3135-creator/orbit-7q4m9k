@@ -17,7 +17,7 @@ const StreetPeople=(()=>{
  })
  // A walker turns only after shifting weight onto both feet. Footfall depends
  // on distance, so a small figure farther down the street takes smaller steps.
- function stroll(role,left,right,v0,v1,scale,speed,holdLeft,holdRight,offset){
+ function stroll(role,left,right,v0,v1,scale,speed,holdLeft,holdRight,offset,steps=[2,3,4,1]){
   const length=Math.hypot(right-left,v1-v0),duration=length/speed
   const strides=Math.max(1,Math.round(length/(137*scale*1.03)))
   const period=2*duration+holdLeft+holdRight
@@ -31,7 +31,7 @@ const StreetPeople=(()=>{
    const ease=Math.min(.12,.21/duration)
    const ramp=(a)=>a<ease?(a*a/(2*ease))/(1-ease):a>1-ease?1-(1-a)*(1-a)/(2*ease*(1-ease)):(a-ease/2)/(1-ease)
    const p=back?1-ramp(z):ramp(z)
-   const pose=stance||z<.035||z>.965?0:[2,3,4,1][Math.floor(ramp(z)*strides*4)%4]
+   const pose=stance||z<.035||z>.965?0:steps[Math.floor(ramp(z)*strides*4)%4]
    return {role,u:left+(right-left)*p,v:v0+(v1-v0)*p,scale,flip:back,pose}
   }
  }
@@ -95,7 +95,11 @@ const StreetPeople=(()=>{
   c.beginPath();c.ellipse(0,0,scale*(role==='tea'?44:32),scale*7,0,0,Math.PI*2);c.fill()
   if(flip)c.scale(-1,1)
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality=scale<.6?'high':'low'
-  c.drawImage(sheet,pose*cellW,id[role]*cellH,cellW,cellH,-w/2,-foot*ratio,w,cellH*ratio)
+  if(scene.startsWith('jp/')){
+   // Native pair104 / hosts cell size and foot position.
+   const h=Math.round(scale*140)
+   c.drawImage(sheet,pose*168,id[role]*176,168,176,-h*21/44,-h,h*21/22,h)
+  }else c.drawImage(sheet,pose*cellW,id[role]*cellH,cellW,cellH,-w/2,-foot*ratio,w,cellH*ratio)
   c.restore()
  }
  function begin(c,scroll){
@@ -261,5 +265,31 @@ const StreetPeople=(()=>{
   if(!encounter.active)return false
   return poses.some(p=>Math.abs(u-p.u)<31*p.scale&&v>=p.v-(p.role==='child'?128:139)*p.scale&&v<=p.v)
  }
- return {load:loadSheet,enter,begin,front,speak,coversShop,transit,warm,clear:()=>enter('',null)}
+ // Register an outdoor set without creating interaction targets or save data.
+ function district(makeRows){
+  const rooms=new Map()
+  for(const [row,[n,role,act,lines]] of makeRows({idle,stroll}).entries()){
+   const key='jp/'+n
+   id[role]=row;remarks[role]=lines
+   ;(layouts[key]??=[]).push(act)
+   rooms.set(n,key)
+  }
+  return {
+   has:n=>rooms.has(n),
+   visit(n,img){enter(rooms.get(n)||'',img)},
+   frame(c,scroll){
+    if(!sheet?.naturalWidth||!current.length)return false
+    return begin(c,scroll)
+   },
+   draw(c,y,frontLayer,scroll){
+    c.save();c.translate(-scroll,0)
+    for(const p of poses)if((p.v>y)===frontLayer&&inView(p,scroll))person(c,p)
+    c.restore()
+   },
+   say(c,x,y,scroll){
+    c.save();c.translate(-scroll,0);speak(c,x,y);c.restore()
+   }
+  }
+ }
+ return {district,load:loadSheet,enter,begin,front,speak,coversShop,transit,warm,clear:()=>enter('',null)}
 })()

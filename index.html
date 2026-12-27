@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.2</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.3</title>
 <meta name="description" content="일본 친구들의 사진 이야기를 듣고 이집트에서 카이로 도심과 시장, 기자 피라미드를 탐험해 보세요. 집에 돌아와 여행 사진과 기념품을 전시하고 기행문도 쓸 수 있어요.">
 <link rel="canonical" href="https://jowon3135-creator.github.io/orbit-7q4m9k/">
 <meta property="og:type" content="website">
@@ -2263,6 +2263,22 @@ function interact(i,plan=null){
  if(lesson==='guide')return meetMinji()
  say('안내원 민지',minjiTalk('help'),[['둘러볼게요'],['기념품 가게',()=>travel(1)],[inside?'노선 보기':'공항으로 들어가기',()=>inside?directory():travel(2)]])
 }
+// Same marker as the Cairo guides. World-space only, no separate tap target.
+const conversationShape=new Path2D('M-13-14H13Q24-14 24-3V2Q24 13 13 13H5L-3 21V13H-13Q-24 13-24 2V-3Q-24-14-13-14Z')
+function conversationMark(c,x,headY){
+ c.save()
+ c.translate(Math.round(x),Math.round(headY)-28)
+ c.fillStyle='#fff9d9';c.strokeStyle='#282237';c.lineJoin='round';c.lineWidth=3.4
+ c.shadowColor='#631f1d60';c.shadowOffsetY=3;c.stroke(conversationShape)
+ c.shadowOffsetY=0;c.fill(conversationShape)
+ c.fillStyle='#1a6074'
+ for(let i=-1;i<=1;i++){
+  c.beginPath();c.arc(10*i,-1,3.1,0,Math.PI*2);c.fill()
+ }
+ c.restore()
+}
+// Top padding of the 192×256 portraits, above the tallest frame in each set.
+function portraitTop(portrait){return portrait<=4?38:portrait<=18?36:portrait===27?19:14}
 function drawFriends(front,dim){
  coords.forEach(([u,v],j)=>{
  if((v>y)!==front)return
@@ -2280,6 +2296,8 @@ function drawFriends(front,dim){
  if(dim&&!lit)ctx.drawImage(shadedFrame(d.img,frame*192,0,192,256),-48,-126,96,128)
  else ctx.drawImage(d.img,frame*192,0,192,256,-48,-126,96,128)
  ctx.restore()
+ if(isHnd()&&!lit&&!dim&&talk.hidden&&!fly)
+  conversationMark(ctx,u,v-126+portraitTop(d.portrait)*.5)
  })
 }
 
@@ -4335,6 +4353,7 @@ function need(...keys){
 }
 function prepareRoom(n){
  need(maps[n])
+ if(JapanResidents.has(n))need('neighbors')
  for(const [,,,,npc] of menus[n]){
   if(!npc)continue
   if(npc.guideSrc)requestImage(npc,npc.guideSrc)
@@ -4721,6 +4740,10 @@ function locals(t,front,g){
  if(!n||front!==(Y<n.feet))continue
  const id=n.sprite,cycle=id>=10||n.walking&&id!=null, sheet=id==null?n:id>=15?art.hosts:id>=12?art.kfriends:id>=10?art.pair104:cycle?art.stride:art.walk
  if(!sheet?.naturalWidth)continue
+ if(!scene&&panel.hidden&&target?.npc!==n){
+  const height=id==null?148-portraitTop(n.meeting?.person.portrait)*150/256:id===11?124:id>=15?138:140
+  conversationMark(actors,x-cameraX,n.feet-height)
+ }
  g.save();g.translate(x-cameraX,n.feet);g.fillStyle='#44234b50';g.beginPath();g.ellipse(0,0,34,8,0,0,7);g.fill()
  if(target?.npc===n){g.shadowColor='#ffdc4d';g.shadowBlur=9}
  function sprite(...args){if(target?.npc===n){for(let ii=0;ii<4;ii++){g.shadowOffsetX=4*Math.cos(Math.PI*ii/2);g.shadowOffsetY=4*Math.sin(Math.PI*ii/2);g.drawImage(...args)}g.shadowColor='transparent'}g.drawImage(...args)}
@@ -5112,6 +5135,7 @@ function enter(n,fromShop=false){if(n===17)return leave()
   else need('coach','fuji',fujiKey('window'))
   prepareRoom(destination)
  }else prepareRoom(n)
+ JapanResidents.visit(n,riding(n)?null:art.neighbors)
  trimArt()
  const destinationName={0:'하네다 공항역',1:'벚꽃 거리',13:'도쿄역'}
  setPlace(q('nav b'),!riding(n)?'일본 · '+names[n]:n===9?'신칸센 · 교토행':n===10?'신칸센 · 도쿄행':n===15?'버스 · 후지산행':n===16?'버스 · 도쿄행':'전철 · '+destinationName[railDest]+'행',riding(n)?null:travelPlaces.room('JP',n))
@@ -5235,14 +5259,19 @@ function render(t){
  if(room===1||room===3)for(let i=0;i<23;i++){let y=(t*.046+i*237)%720,x=(i*163+Math.sin(t*.001+i)*28-cameraX*.6+2560)%1280;g.fillStyle='#ffd1df';g.beginPath();g.ellipse(x,y,6,3,t*.002+i,0,7);g.fill()}
 
  actors.clearRect(0,0,1280,720)
- locals(t,false,g)
-
  paint(t)
+ const passers=JapanResidents.frame(g,cameraX)
+ if(passers)JapanResidents.draw(g,Y,false,cameraX)
+ locals(t,false,g)
  const layer=scene?g:actors
  layer.save();layer.translate(X-cameraX,Y);layer.fillStyle='#54223655';layer.beginPath();layer.ellipse(0,0,39,9,0,0,7);layer.fill()
  if(facing>4)layer.scale(-1,1)
  if(atlas.naturalWidth)streetWalk.paint(layer,atlas,girl,facing,stride,moving,126,144,3)
- layer.restore();locals(t,true,layer);if(scene)renderSpecial(t)
+ layer.restore()
+ if(passers)JapanResidents.draw(layer,Y,true,cameraX)
+ locals(t,true,layer)
+ if(scene)renderSpecial(t)
+ else if(passers&&panel.hidden)JapanResidents.say(actors,X,Y,cameraX)
  }
  }
  raf=requestAnimationFrame(render)
@@ -5252,7 +5281,7 @@ function endVisit(){
  if(el.hidden)return
  menuHint=null
  if(scene)finish()
- stop();clearTarget();cancelAnimationFrame(raf);panel.hidden=true;el.hidden=true
+ stop();clearTarget();cancelAnimationFrame(raf);panel.hidden=true;el.hidden=true;StreetPeople.clear()
 }
 function leave(){
  endVisit();clearArt(true);finishJapan()
@@ -6517,7 +6546,7 @@ dialog{font-family:Jua,sans-serif}
  <div id="credits"><a rel="noopener noreferrer" target="_blank" id="author"></a> · <a rel="noopener noreferrer" target="_blank" id="licence"></a></div>
  <button id="closePic" class="tool cross" aria-label="사진 닫기"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 </dialog>
-</template><link rel="stylesheet" href="cai/cab.css"><script src="cai/storage.js"></script><script src="cai/collection.js"></script><script src="pad.js"></script><script data-airport src="egypt/giza/pedestrians.js?v=0152"></script><script src="cai/cab.js?v=0152"></script>
+</template><link rel="stylesheet" href="cai/cab.css"><script src="cai/storage.js"></script><script src="cai/collection.js"></script><script src="pad.js"></script><script data-airport src="egypt/giza/pedestrians.js?v=0153"></script><script src="japan/residents.js?v=0153"></script><script src="cai/cab.js?v=0152"></script>
 <template id="talkTemplate"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button{font:inherit;line-height:1.1;cursor:pointer;border:0;background:none;color:inherit;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
