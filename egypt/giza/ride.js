@@ -187,6 +187,7 @@ function lineUpForSaddle(){
   paintRide();schedule()
  }
  function finish(){
+  window.frameElement?.cairoTrip?.complete?.('camel');
   GizaPhoto.reset();
   $('record').textContent='바위 '+run.rocks.length+'개 중 '+run.saved+'개를 피했어요.';
   tick(840,.18,.32,1660);phase('finish')

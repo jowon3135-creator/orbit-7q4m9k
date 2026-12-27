@@ -80,6 +80,7 @@ const Activities=(()=>{
   $('doTask').focus({preventScroll:true})
  }
  function shutter(anchor,name){
+  if(typeof name==='string')window.frameElement?.cairoTrip?.complete?.(name);
   const b=document.createElement('button');b.className='gold memory';b.id='cityShoot';
   b.innerHTML='<svg viewBox="0 0 76 60" aria-hidden="true"><use href="#lens"/></svg>기념사진 찍기';
   anchor.before(b);
@@ -182,6 +183,7 @@ const Activities=(()=>{
   card.onclick=$('turnOver').onclick=()=>{$('turnOver').textContent=card.classList.toggle('turned')?'앞면 보기':'뒤집기'};
   pin.onclick=()=>{
    const k=key(),put=getChoice()!==at;
+   if(put)window.frameElement?.cairoTrip?.complete?.('postcard');
    saved.set(k,put?at:undefined);
    try{if(put)(window.frameElement?.cairoTrip?.storage??localStorage).setItem(k,cards[at][0]);else (window.frameElement?.cairoTrip?.storage??localStorage).removeItem(k)}catch{}
    pop.close();paint();

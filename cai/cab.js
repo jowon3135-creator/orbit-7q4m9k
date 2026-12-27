@@ -9,11 +9,11 @@ const cairoCab=(()=>{
  const railGuide={id:'mazen',x:343,y:547,k:1.17};
  const byGuide=(u,v,a,rx,ry)=>Math.hypot((u-a.x)/rx,(v-a.y)/ry);
  const targets=[
-  {i:76,x:busGuide.x,y:busGuide.y,name:'버스 안내원 살와',verb:'말 걸기',rise:127,
+  {i:76,x:busGuide.x,y:busGuide.y,name:'버스 안내원 살와',verb:npcTalkLabel,rise:127,
    reach:()=>art.salwa?byGuide(x,y,busGuide,94,86)*140:Infinity},
   {i:75,x:198,y:509,name:'버스 승차장',verb:'버스 타기',rise:234,reach:()=>art.salwa&&byGuide(x,y,busGuide,94,86)<.99?200:distance(clamp(x,115,270),597)},
   {i:72,x:538,y:461,name:'카이로 국제공항',verb:'들어가기',rise:158},
-  {i:73,x:driver.x,y:driver.y,name:'택시기사 바셈',verb:'대화',rise:127},
+  {i:73,x:driver.x,y:driver.y,name:'택시기사 바셈',verb:npcTalkLabel,rise:127},
   // One interaction along the curb. Its label stays over the taxi sign.
   {i:74,x:pole.x,y:694,name:'택시 승차장',verb:'택시 타기',rise:215,
    reach:()=>distance(clamp(x,pole.x,cab.center+cab.width/2-16),699)}
@@ -277,11 +277,13 @@ const cairoCab=(()=>{
   destFrame?.remove();
   if(dest.key==='airport'){ready=true;destFrame=null;return}
   const f=destFrame=document.createElement('iframe');
-  f.cairoTrip={storage:egyptStore(trip),visit:key=>{
+  f.cairoTrip={talkLabel:npcTalkLabel,storage:egyptStore(trip),complete:key=>{
+   if(f===destFrame&&mode==='visit')rememberEgypt(key)
+  },visit:key=>{
    if(f===destFrame&&mode==='visit')travelPlaces.visit(travelPlaces.egCabs[key])
   },place:dest.key,title:dest.name,girl,via:journey.kind,rank:rankService(f,dest.key)};f.title=dest.name;f.allowFullscreen=true;
   f.addEventListener('load',()=>observeStreet(f));
-  f.src='egypt/giza/?place='+dest.key;frameShell.append(f);
+  f.src='egypt/giza/?v=0151&place='+dest.key;frameShell.append(f);
   timeout=setTimeout(()=>{if(destFrame===f&&!ready)loadError()},22000);
   f.onerror=()=>{if(destFrame===f)loadError()}
  }
@@ -987,7 +989,7 @@ const cairoCab=(()=>{
   <div id="metroView" hidden><canvas id="rail" width="1280" height="720" tabindex="0" aria-label="승강장 왼쪽에 역무원 마젠이 있어요. 가운데 열린 문 앞으로 걸어가면 열차를 탈 수 있어요."></canvas>
   <div id="railName" hidden></div>
   <button id="railLeave" hidden>역 나가기</button>
-  <button id="railTalk" aria-label="역무원 마젠에게 말 걸기" aria-haspopup="dialog" hidden>말 걸기</button><button id="railBoard" hidden>열차 타기</button></div>
+  <button id="railTalk" aria-describedby="railName" aria-haspopup="dialog" hidden>${npcTalkLabel}</button><button id="railBoard" hidden>열차 타기</button></div>
   <div id="railWait" role="status" hidden>승강장으로 내려가고 있어요.</div>
   <button class="transitClose" aria-label="닫기">×</button>`;
  document.body.append(service);
@@ -1029,7 +1031,6 @@ const cairoCab=(()=>{
    const staff=origin==='cairo'?'역무원 마젠':'역무원 파리다';
    railName.textContent=staff;
    railName.style.left=railGuide.x/12.8+'%';
-   askStaff.setAttribute('aria-label',staff+'에게 말 걸기');
    canvas.setAttribute('aria-label','승강장 왼쪽의 '+staff+'에게 말을 걸 수 있어요. 가운데는 열차, 오른쪽은 출구예요.')
   }
   const button=child('busGo');
@@ -1704,7 +1705,12 @@ const cairoCab=(()=>{
    if(f===destFrame)localBar()
   };
   update();
-  if(!street)return;
+  if(!street){
+   // The maze reuses the street iframe. Do not repaint its departed scene
+   // or query the old album when the atlas pauses the maze.
+   s.stopWalking=null;s.collection=null;
+   return
+  }
   s.watcher=new MutationObserver(update);
   s.watcher.observe(main,{attributes:true,attributeFilter:['class']});
   for(const dialog of doc.querySelectorAll('dialog'))s.watcher.observe(dialog,{attributes:true,attributeFilter:['open']})

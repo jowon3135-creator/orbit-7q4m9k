@@ -181,6 +181,7 @@ function choose(k,button){
 function advance(){
  if(!done||finished||sheet.open)return;
  if(level<2){fx('page');start(level+1);return}
+ window.frameElement?.cairoTrip?.complete?.('papyrus');
  fx('reward');showResult()
 }
 function showResult(){
@@ -228,7 +229,7 @@ window.addEventListener('blur',clearDrag);
 $('next').onclick=advance;$('again').onclick=()=>{fx('page');newRound()};
 function leave(){
  if(parent!==window&&new URLSearchParams(location.search).get('from')==='khan')parent.postMessage({type:'khan:leave',finished},location.origin);
- else location.href='../giza/?place=khan'
+ else location.href='../giza/?place=khan&v=0151'
 }
 $('leave').onclick=$('confirm').onclick=leave;
 

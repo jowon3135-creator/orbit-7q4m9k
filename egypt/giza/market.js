@@ -68,7 +68,7 @@ const Khan=(()=>{
      status.textContent='공방을 열지 못했어요. 시장으로 돌아가 다시 시도해 주세요.'
     }
    };
-   frame.cairoTrip=window.frameElement?.cairoTrip;frame.src='../glyphs/?from=khan';
+   frame.cairoTrip=window.frameElement?.cairoTrip;frame.src='../glyphs/?from=khan&v=0151';
    room.replaceChildren(frame,wait);room.showModal()
   };
   window.addEventListener('message',e=>{

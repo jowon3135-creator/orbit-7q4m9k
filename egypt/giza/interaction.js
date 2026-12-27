@@ -1,6 +1,8 @@
 'use strict';
 const GizaInteractions=(()=>{
  const $=id=>document.getElementById(id);
+ const talkLabel=window.frameElement?.cairoTrip?.talkLabel;
+ $('talk').textContent=talkLabel;
  const panel=$('actions'),ride=$('mount'),enter=$('explore'),info=$('act');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const S=1920/2048;
@@ -120,7 +122,7 @@ const GizaInteractions=(()=>{
   $('craft').hidden=id!=='desk';
   $('talk').hidden=!GizaPeople.list.some(o=>o.id===id);
   const cab=$('cabAction');cab.hidden=!['cab','bassem','metro','bus','mounir'].includes(id);
-  if(!cab.hidden)cab.textContent=({cab:'택시 타기',bassem:'말 걸기',mounir:'말 걸기',metro:'역 들어가기',bus:'버스 타기'})[id];
+  if(!cab.hidden)cab.textContent=({cab:'택시 타기',bassem:talkLabel,mounir:talkLabel,metro:'역 들어가기',bus:'버스 타기'})[id];
   panel.hidden=!id;panel.dataset.target=id
  }
  function position(x,y,camera){

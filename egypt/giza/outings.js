@@ -55,7 +55,7 @@ const Outings=(()=>{
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
    }
    buttons.forEach((b,i)=>b.onclick=()=>show(i));
-   show(0)
+   show(0);window.frameElement?.cairoTrip?.complete?.('posters')
   }
   function lineup(){
    const row=films.map(f=>'<button class="filmPoster" aria-label="'+f.title+' 상영하기"><img alt="" src="'+f.poster+'"><span>'+f.title+'</span></button>').join('');
@@ -68,7 +68,7 @@ const Outings=(()=>{
    $('leaveView').onclick=lineup;
    const screen=$('screenStill'),line=$('outingLine'),control=document.createElement('button');
    control.className='gold';control.id='replayFilm';control.textContent='잠깐 멈춤';$('leaveView').before(control);
-   let i=0,paused=encounter.reduced.matches,finished=false,loading=false;
+   let viewed=0,i=0,paused=encounter.reduced.matches,finished=false,loading=false;
    const images=shots.map(([src])=>{const im=new Image();im.src=src;im.alt='';return im});
    function schedule(){
     clearTimeout(timer);
@@ -78,6 +78,7 @@ const Outings=(()=>{
    async function next(){
     if(!pop.open||!screen.isConnected)return;
     if(i===shots.length){
+     if(viewed===shots.length)window.frameElement?.cairoTrip?.complete?.('film');
      finished=true;line.textContent=date+' 알렉산드리아 상영작의 한 대목이에요.';schedule();return
     }
     const k=i++,im=images[k];
@@ -85,7 +86,7 @@ const Outings=(()=>{
     try{
      await im.decode();
      if(!pop.open||!screen.isConnected)return;
-     screen.replaceChildren(im);line.textContent=shots[k][1]
+     viewed++;screen.replaceChildren(im);line.textContent=shots[k][1]
     }catch{
      if(!pop.open||!screen.isConnected)return;
      line.textContent='이 장면을 불러오지 못했어요.'
@@ -93,7 +94,7 @@ const Outings=(()=>{
     loading=false;schedule()
    }
    control.onclick=()=>{
-    if(finished){finished=false;i=0;paused=false;next()}
+    if(finished){finished=false;viewed=0;i=0;paused=false;next()}
     else{paused=!paused;schedule()}
    };
    control.focus({preventScroll:true});

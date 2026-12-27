@@ -63,6 +63,7 @@ function start(newRun=false){
  let s=saved();
  if(!newRun&&s&&!s.complete)state=s;
  else {
+  if(s?.complete)window.frameElement?.cairoTrip?.complete?.('maze');
   const level=(s?.complete||newRun&&mode==='won')?((s?.level??-1)+1)%3:(s?.level||0);
   state={level,found:[false,false],pos:home,trail:Array(91).fill(null),placed:0,flip:level===1,complete:false};
  }
@@ -206,7 +207,7 @@ function unlock(){
  fx(390,75,1700,.32,true);fx(82,45,1510,.08)
 }
 function won(preview=false){
- if(!preview){state.complete=true;state.placed=0;save();chime()}
+ if(!preview){window.frameElement?.cairoTrip?.complete?.('maze');state.complete=true;state.placed=0;save();chime()}
  change('won');GizaPhoto.reset();GizaPhoto.preload();paintPortrait()
 }
 
@@ -251,7 +252,7 @@ $('sound').onclick=()=>{muted=!muted;write(storeKey+'mute',String(muted));muteBu
 show('wide',document.fullscreenEnabled);
 $('wide').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('wide',false)}};
 $('swap').onclick=()=>{female=!female;write(whoKey,actor());if(mode==='won')won(true);else startScene()};
-$('leave').onclick=$('backField').onclick=()=>location.href='giza/?from=maze';
+$('leave').onclick=$('backField').onclick=()=>location.href='giza/?from=maze&v=0151';
 $('start').onclick=()=>start();$('fresh').onclick=$('replay').onclick=()=>start(true);
 $('bookButton').onclick=()=>menu(true);$('pause').onclick=()=>menu(false);
 $('resume').onclick=$('close').onclick=closeMenu;

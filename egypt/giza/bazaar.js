@@ -215,6 +215,7 @@ const Bazaar=(()=>{
    stop();clearHint();
    if(lit.has(id))lit.delete(id);else lit.set(id,{art:rosette(id),start:clock()});
    select(id);updateCamera();paint();
+   if(lit.size===2)window.frameElement?.cairoTrip?.complete?.('lanterns');
    if(lit.size===1){
     $('hint').textContent=lit.has('flower')?'오른쪽 등불로 별무늬도 비춰 보세요.':'왼쪽 등불로 꽃무늬도 비춰 보세요.';
     $('hint').style.opacity=1;timer=setTimeout(clearHint,3400)

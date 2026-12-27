@@ -27,6 +27,7 @@ const Grain=(()=>{
    $('grainCount').textContent='재료 찾기  3 / 3';
    title.textContent='코샤리 한 그릇이 완성됐어요!';
    message.textContent='밥에 마카로니와 두 가지 콩을 얹고 토마토소스와 양파튀김을 더했어요.';
+   window.frameElement?.cairoTrip?.complete?.('grain');
    GizaPhoto.warmMarket('grain');
    $('grainShoot').hidden=false;$('grainShoot').focus({preventScroll:true})
   }
