@@ -5,6 +5,57 @@ const catalogNames={
  cabinet:['도쿄 타워 모형','단풍 부채','후지산 미니어처','복주머니','금붕어 장식','붉은 등','에펠탑 모형','향수','피라미드 모형','고양이 조각상','삼바 가면','축구공','벚꽃 꽃병'],
  board:['도미빵','주먹밥','멜론빵','도쿄 타워','도쿄 타워 모형','타코야키','사과사탕','단풍 부채','오층탑','말차','꽃 화과자','금붕어 세 마리','버스 창가','후지산','후지산 모형','복주머니','공항버스 창가']
 };
+// Existing room IDs stay unchanged. Egypt camera IDs begin at 17.
+const travelExhibits=(()=>{
+ const resources=window.frameElement?.journey?.egypt;
+ const images={board:new Map(),cabinet:new Map()},requests=new Map();
+ const jobs=[];
+ function register(kind,id,entry){
+  catalogNames[kind][id]=entry.title;
+  const load=async()=>{
+   const pic=new Image();pic.decoding='async';pic.src=entry.src;
+   await pic.decode();
+   if(!entry.imprint)return pic;
+   // Composite the three signs at the same position as in the camera album.
+   const tile=document.createElement('canvas'),size=887;
+   tile.width=tile.height=size;const c=tile.getContext('2d');
+   c.drawImage(pic,0,0,size,size);
+   const holder=document.createElement('div');entry.imprint(holder);
+   const ink=holder.querySelector('canvas');
+   const v=attr=>parseFloat(ink.style[attr])*size/100;
+   c.globalCompositeOperation='multiply';
+   c.drawImage(ink,v('left'),v('top'),v('width'),v('height'));
+   return tile
+  };
+  jobs.push(async()=>{
+   if(!requests.has(entry.src))requests.set(entry.src,load().catch(()=>load()));
+   const image=await requests.get(entry.src);
+   images[kind].set(id,image)
+  })
+ }
+ if(resources){
+  for(const p of resources.photos)register('board',p.id,p);
+  resources.items.forEach((item,i)=>{if(item.got)register('cabinet',13+i,item)})
+ }
+ const ready=Promise.all(Array.from({length:Math.min(jobs.length,4)},async()=>{
+  while(jobs.length)await jobs.shift()()
+ }));
+ function show(c,kind,id,x,y,side){
+  const img=images[kind].get(id);
+  if(!img)return false;
+  const w=img.width,h=img.height;
+  if(kind==='board'){
+   const square=Math.min(w,h);
+   c.drawImage(img,(w-square)/2,(h-square)/2,square,square,x,y,side,side)
+  }else{
+   const k=side/Math.max(w,h);
+   c.drawImage(img,x+(side-w*k)/2,y+(side-h*k)/2,w*k,h*k)
+  }
+  return true
+ }
+ return {ready,show}
+})();
+
 const practiceInventory=window.frameElement?.journey?.items||{
  cabinet:[0,1,2,3,4,5,6,7,8,9,10,11,12],
  board:[3,13,5,11,15,8,0,1,2,4,6,7,9,10,12,14]
@@ -42,6 +93,7 @@ function persist(list){
  try{link.setItem(key,JSON.stringify(list));return true}catch{return false}
 }
 function drawAsset(c,kind,id,x,y,side){
+ if(travelExhibits.show(c,kind,id,x,y,side))return;
  if(id==null)return;
  if(kind==='cabinet'){
   if(id===3){c.drawImage(sprites[17],x,y,side,side);return}

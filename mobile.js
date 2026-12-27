@@ -214,13 +214,16 @@ window.streetPhone=(()=>{
    if(trip.homecoming)delete trip.homecoming;
    return
   }
-  const from=trip.log.at(-2);
+  const departure=trip.log.at(-2);
+  const lastHome=trip.log.lastIndexOf(6,trip.log.length-2);
+  const explored=trip.lastOuting;
+  const from=Number.isInteger(explored)&&explored>lastHome&&explored<trip.log.length-1?trip.log[explored]:departure;
   const other=trip.lastHomeCaller==='harin'?'seojun':'harin';
   const friend=trip.lastHomeCaller?other:(Math.random()<.5?'harin':'seojun');
   const pending=Math.random()<.5;
   if(pending)trip.lastHomeCaller=friend;
   trip.homecoming={leg:trip.log.length,pending,settled:false,episode:'return-'+friend,
-   context:{detail:{country:lands[from],city:cities[from],from}}};
+   context:{detail:{country:lands[from],city:cities[from],from,flightCity:cities[departure]}}};
   resumeReturn()
  }
  function resumeReturn(){

@@ -728,7 +728,7 @@ function drawPiece(o,shadow=true){
  ctx.drawImage(o.src,o.x,o.y,o.w,o.h);ctx.restore();
  if(o.id==='board'||o.id==='cabinet')paintCollection(o.id)
 }
-function focus(o){
+function highlightObject(o){
  ctx.save();ctx.translate(o.x,o.y);ctx.lineJoin='round';
  ctx.shadowColor='#ffbe13';ctx.shadowBlur=18;ctx.strokeStyle='#ffb5299c';ctx.lineWidth=10;ctx.stroke(o.path);
  ctx.restore();outline(ctx,[o.x,o.y,o.path,0,0,1])
@@ -744,8 +744,8 @@ function world(){
  if(mode==='tour'&&progress>0){
   const o=actions[progress-1];
   ctx.fillStyle='rgba(10,19,40,.64)';ctx.fillRect(-OFFSET_X/SCALE,-OFFSET_Y/SCALE,W/SCALE,H/SCALE);
-  drawPiece(o,false);focus(o)
- }else if(mode==='play'&&target)focus(target)
+  drawPiece(o,false);highlightObject(o)
+ }else if(mode==='play'&&target)highlightObject(target)
  ctx.restore()
 }
 function drawPlayer(){
@@ -776,7 +776,7 @@ function reset(){
  held.clear();pad=null;goal=null;stick.hidden=true;player.moving=false;target=null;release();act.hidden=true;endBurst()
 }
 function change(m){
- reset();mode=m;
+ reset();mode=m;if(link)link.playing=m==='play';
 
  $('mobileKey').hidden=m!=='play'||!inTokyo;
  $('deskStatus').hidden=m!=='play'||inTokyo;$('tokyoLabel').hidden=!inTokyo;
@@ -897,7 +897,7 @@ floor.onpointerdown=e=>{
  touch=e.pointerType!=='mouse';goal=null;pad={id:e.pointerId,x:e.clientX,y:e.clientY,a:0,b:0,moved:false};
  const r=floor.getBoundingClientRect();
  stick.style.left=e.clientX-r.left-52+'px';stick.style.top=e.clientY-r.top-52+'px';stick.firstChild.style.transform='';
- floor.setPointerCapture(e.pointerId)
+ stick.hidden=false;floor.setPointerCapture(e.pointerId)
 };
 floor.onpointermove=e=>{
  if(pad?.id!==e.pointerId)return;
@@ -944,9 +944,10 @@ function loop(t){
  }
  last=t;requestAnimationFrame(loop)
 }
+if(link){link.openPhone=()=>videoPhone.open();link.stop=stop}
 function stop(){if(mode==='play'){pad=null;stick.hidden=true;goal=null;held.clear();release();player.moving=false;roomWalk.reset();drawPlayer();position(performance.now())}}
 window.addEventListener('blur',stop);window.addEventListener('resize',stop);document.addEventListener('visibilitychange',stop);
-window.addEventListener('DOMContentLoaded',()=>Promise.all([...sprites.filter(Boolean),...models.map(o=>o.src)].map(a=>a.decode())).then(()=>{
+window.addEventListener('DOMContentLoaded',()=>Promise.all([travelExhibits.ready,...[...sprites.filter(Boolean),...models.map(o=>o.src)].map(a=>a.decode())]).then(()=>{
  const start=()=>{$('loading').hidden=true;videoPhone.init();enter();requestAnimationFrame(loop)};
  if(link)link.ready(start);else start()
 }).catch(e=>{console.error(e);if(link)link.failed();$('loading').textContent='방 그림을 불러오지 못했어요. 화면을 새로 고쳐 주세요.'}));

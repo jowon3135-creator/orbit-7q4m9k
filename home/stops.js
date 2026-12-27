@@ -17,6 +17,7 @@ const journalStops=(()=>{
  }
  function label(ids){return ids.slice(0,2).map(title).join(', ')+(ids.length>2?' 등':'')}
  function thumbnail(id){
+  if(catalog[id]?.country==='EG'&&catalog[id].image?.startsWith('egypt/'))return '../'+catalog[id].image;
   if(practice[id]?.thumb&&catalog[id].image===practice[id].image)return practice[id].thumb;
   return null
  }

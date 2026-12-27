@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>두근두근 세계여행 · 기자 피라미드 · 아미라의 미로</title>
+<meta name="robots" content="noindex,nofollow"><script>if(!window.frameElement?.cairoTrip)location.replace("../")</script>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="gate.webp">
+<link rel="preload" as="font" href="jua.woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="giza/photo.css">
+<link rel="stylesheet" href="memory.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="volume" viewBox="0 0 32 32"><path d="M4 12h6l7-6v20l-7-6H4z" fill="currentColor"/><path class="waves" d="M21 11q5 5 0 10m4-14q9 9 0 18"/><path class="off" d="M22 12l7 8M29 12l-7 8"/></symbol>
+<symbol id="full" viewBox="0 0 32 32"><path d="M12 5H5v7m15-7h7v7M5 20v7h7m15-7v7h-7"/></symbol>
+<symbol id="lamp" viewBox="0 0 32 32"><path d="M13 22C13 18 7 18 7 11a9 9 0 0 1 18 0c0 7-6 7-6 11z" fill="#ffe665" stroke="#fff9bc"/><path d="M13 26h6m-4 3h2"/><path d="M12 11l4 3 4-3m-4 3v7" stroke="#cc7e2a"/></symbol>
+<symbol id="next" viewBox="0 0 32 32"><path d="M12 6l10 10-10 10" stroke-width="5"/></symbol>
+<symbol id="pauseMark" viewBox="0 0 32 32"><path d="M10 7v18M22 7v18" stroke-width="7"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M3 6q8-2 13 2 5-4 13-2v20q-6-2-13 1-7-3-13-1Z" fill="#fff2ba" stroke="#efb460"/><path d="M16 9v17M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1" stroke="#a56232"/></symbol>
+<symbol id="back" viewBox="0 0 32 32"><path d="M14 7l-9 9 9 9M5 16h22" stroke-width="4"/></symbol>
+<symbol id="cross" viewBox="0 0 32 32"><path d="M7 7l18 18m0-18L7 25" stroke-width="5"/></symbol>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fffbe4"/><stop offset=".46" stop-color="#fff9ef"/><stop offset="1" stop-color="#99b5c6"/></linearGradient>
+ <linearGradient id="enamel" x2=".1" y2="1"><stop stop-color="#458595"/><stop offset="1" stop-color="#15405c"/></linearGradient>
+ <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#80ffff"/><stop offset=".4" stop-color="#25647b"/><stop offset="1" stop-color="#15203e"/></linearGradient>
+ <symbol id="lens" viewBox="0 0 76 60">
+  <g stroke="#15243c" stroke-width="3" stroke-linejoin="round">
+   <path d="M11 15V7H24V15" fill="#fa8260"/>
+   <path d="M10 12H27L32 4H51L57 12H67Q74 12 74 19V49Q74 56 67 56H10Q3 56 3 49V19Q3 12 10 12Z" fill="url(#steel)"/>
+   <path d="M3 25H74V47H3Z" fill="url(#enamel)" stroke-width="2.2"/>
+   <rect x="35" y="8" width="13" height="5" rx="2" fill="#6dc8d7" stroke-width="2"/>
+   <circle cx="40" cy="34" r="19" fill="url(#steel)"/>
+   <circle cx="40" cy="34" r="14" fill="url(#glass)"/>
+   <circle cx="40" cy="34" r="7" fill="#1d2541" stroke="#3482a0" stroke-width="1.5"/>
+   <path d="M13 19H20" stroke-linecap="round"/>
+   <circle cx="64" cy="19" r="3" fill="#ffbb52" stroke-width="1.5"/>
+  </g>
+  <path d="M7 28H20M61 28H70" stroke="#83acb0" stroke-width="2"/>
+  <circle cx="35" cy="28" r="3.8" fill="white"/><circle cx="46" cy="40" r="2" fill="#90f9fd"/>
+ </symbol>
+</defs></svg>
+<main id="game" data-mode="loading">
+<canvas id="scene" width="1280" height="720" aria-label="기자 피라미드의 미로. 화면을 누른 채 밀거나 방향키로 걸어요."></canvas>
+<div id="loading"><span>탐험 수첩을 펼치고 있어요…</span><button class="gold" id="retry" hidden>다시 불러오기</button></div>
+<header id="hud" hidden>
+ <button class="tool" id="backField"><svg><use href="#back"/></svg>기자 피라미드</button>
+ <button class="tool" id="bookButton" hidden aria-label="아미라의 탐험 수첩 열기"><svg><use href="#book"/></svg>그림 단서 <b id="count">0 / 2</b><i data-icon="wave"></i><i data-icon="owl"></i></button>
+ <div class="spacer"></div>
+<button class="tool" id="albumButton" aria-haspopup="dialog"><svg viewBox="0 0 76 60" aria-hidden="true"><use href="#lens"/></svg>사진첩</button>
+ <button class="tool" id="swap" aria-label="주인공 바꾸기"><canvas width="88" height="88"></canvas><svg viewBox="0 0 32 32"><path d="M4 10h23l-5-5M28 22H5l5 5"/></svg></button>
+ <button class="tool" id="hint" hidden><svg><use href="#lamp"/></svg>힌트</button>
+ <button class="tool" id="sound" aria-label="소리 끄기"><svg><use href="#volume"/></svg></button>
+ <button class="tool" id="wide" aria-label="전체 화면"><svg><use href="#full"/></svg></button>
+ <button class="tool" id="pause" aria-label="잠시 멈춤" hidden><svg><use href="#pauseMark"/></svg></button>
+</header>
+<section id="dialogue" class="frame" hidden>
+ <h1 class="nameplate">아미라</h1>
+ <p id="speech"></p>
+ <div class="acts"><button id="start" class="gold"><span>탐험 시작</span><svg><use href="#next"/></svg></button>
+ <button class="tool" id="fresh" hidden>처음부터</button></div>
+</section>
+<div id="strip" hidden role="status"></div>
+<button id="unlock" class="gold" hidden>문 열기 <svg><use href="#next"/></svg></button>
+<section id="puzzle" aria-labelledby="quest" hidden>
+ <button class="tool" id="toBoard"><svg><use href="#back"/></svg>미로로</button>
+ <div id="lock" class="frame">
+  <h2 id="quest">석문의 그림 암호</h2>
+  <p id="clue"></p>
+  <div id="sequence">
+   <div class="slot known"><i data-icon="sun"></i></div><span>›</span>
+   <div class="slot" id="second"></div><span>›</span>
+   <div class="slot" id="third"></div>
+  </div>
+  <div id="reply" role="status"></div>
+  <div id="choices">
+   <button class="gold" data-choice="owl"><i data-icon="owl"></i>올빼미</button>
+   <button class="gold" data-choice="wave"><i data-icon="wave"></i>물결</button>
+  </div>
+ </div>
+</section>
+<div id="success" hidden>
+ <div class="frame"><h2>탈출 성공!</h2><p>아미라와 함께 미로를 빠져나왔어요!</p>
+  <button class="gold" id="shoot" aria-haspopup="dialog"><svg viewBox="0 0 76 60" aria-hidden="true"><use href="#lens"/></svg><span id="shootLabel">기념사진 찍기</span></button>
+<small id="shotNote" role="status" hidden></small>
+
+ <div class="acts"><button class="tool" id="replay">다른 미로 도전</button><button class="tool" id="leave">밖으로 나가기</button></div></div>
+</div>
+<div id="sheet" hidden>
+ <section class="frame" role="dialog" aria-modal="true" aria-labelledby="title">
+  <button id="close" aria-label="닫기" class="tool"><svg><use href="#cross"/></svg></button>
+  <h2 id="title">잠시 멈춤</h2>
+  <div id="notes" hidden><div><i data-icon="wave"></i>물결<b></b></div><div><i data-icon="owl"></i>올빼미<b></b></div></div>
+  <p id="instructions"></p>
+  <div class="acts"><button class="tool" id="quit">입구로</button><button class="gold" id="resume">계속하기</button></div>
+ </section>
+</div>
+<div class="turn">가로로 돌리면 더 크게 볼 수 있어요.</div>
+ <div id="exposure" hidden aria-hidden="true"><div class="reticle"><i></i><i></i><i></i><i></i></div></div>
+</main>
+<dialog id="albumDialog" aria-label="사진첩"><button class="tool" id="leaveAlbum">뒤로</button></dialog>
+<dialog id="snapshot" aria-labelledby="shotTitle">
+ <div class="instant">
+  <figure id="printCard"><div id="printArt"></div></figure>
+  <button id="printed" autofocus><span id="shotTitle" aria-live="polite"></span></button>
+ </div>
+</dialog>
+
+
+<script src="layout.js"></script><script src="gait.js"></script><script src="art.js"></script><style>html,body,body *{-webkit-tap-highlight-color:transparent}</style><script src="../pad.js"></script><script src="game.js"></script><script src="glyphs/signs.js"></script><script src="glyphs/papyrus-print.js"></script><script src="giza/photo.js" data-activity="maze"></script>
+</body></html>

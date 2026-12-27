@@ -1,0 +1,134 @@
+#conversation[data-person=amira] .face{background:url(cairo.png) 55% 35%/148% auto}
+#conversation[data-person=dina] .face{background:url(cairo.png) 98% 45%/185% auto}
+#conversation[data-person=samir] .face{background:url(eg-cairo-bakery.webp) 10% 34%/133% auto}
+#conversation[data-person=farid] .face{background:url(eg-cairo-cafe.webp) 62% 33%/143% auto}
+#conversation[data-person=huda] .face{background:url(eg-cairo-books.webp) 14% 30%/135% auto}
+.inCity #hint{white-space:normal;width:max-content;max-width:96%;word-break:keep-all}
+#cityVisit{container-type:inline-size;overflow:hidden;padding:0;width:min(91vw,139dvh,1010px);margin:auto;border:.18em solid #24182c;background:linear-gradient(#285676,#143350 60%,#0e293d);border-radius:1em;color:#fff8df;box-shadow:inset 0 0 0 .16em #f4cf75,inset 0 0 0 .26em #814d20,0 .22em #111527,0 .8em 2.5em #060e2288;font-size:min(2vw,3.2dvh,23px);max-height:96dvh;max-width:96vw}
+#cityVisit .cross{font-size:2.34cqw;right:1.42cqw;top:1.42cqw}
+#cityVisit h2{font-weight:400;font-size:3.45cqw;line-height:1;color:#ffedac;margin:0;text-align:center;padding:2.36cqw 0 2.26cqw;text-shadow:0 .14cqw #16213a}
+#cityVisit h2:before,#cityVisit h2:after{content:"";display:inline-block;width:1.03cqw;height:1.03cqw;rotate:45deg;vertical-align:middle;background:#f9bd4d;box-shadow:inset .22cqw .22cqw #ffedaf;margin:0 1.8cqw .45cqw}
+#cityVisit button:focus-visible{outline:solid .26cqw #ffe496;outline-offset:.18cqw}
+#cityVisit :is(.tool,.gold){position:relative;min-width:0;height:6.08cqw;line-height:1;padding:0 2.14cqw .23cqw;font-size:2.56cqw;white-space:nowrap;border-width:.26cqw;box-shadow:inset 0 .2cqw #fffc,0 .24cqw #11182b,inset 0 -.28cqw #07204070}
+#cityVisit .gold{box-shadow:inset 0 .2cqw #ffffc3,0 .24cqw #11182b,inset 0 -.4cqw #ba6919}
+#cityVisit .cross{position:absolute;min-width:5.75cqw!important;height:5.75cqw!important;padding:0}
+#cityVisit .cross svg{width:3.4cqw;height:3.4cqw}
+#cityVisit .gold:disabled{filter:grayscale(.63);cursor:default}
+#cityVisit .workScene,#cityVisit .paperView{height:45cqw;position:relative;overflow:hidden;margin:0 1.94cqw;border:solid .23cqw #311f2c;border-radius:1.12cqw;box-shadow:0 .1cqw .22cqw #fff7;background:#c48245}
+#cityVisit .taskBar{display:flex;align-items:center;justify-content:flex-end;gap:1.13cqw;padding:1.42cqw 2.54cqw 1.73cqw;min-height:10.8cqw}
+#cityVisit .taskBar p{font-size:2.47cqw;line-height:1.22;text-align:left;word-break:keep-all;margin:0 auto 0 .44cqw}
+#cityVisit .resultPic{width:100%;height:100%;object-fit:cover;object-position:center 56%}
+#cityVisit .toolCanvas,#cityVisit .toolCanvas canvas{display:block;width:100%;height:100%;outline-offset:-.45cqw}
+#cityVisit .toolCanvas:disabled{cursor:default}
+#cityVisit .memory{display:flex;align-items:center;gap:.67cqw;padding-inline:1.65cqw}
+#cityVisit .memory svg{width:3.95cqw;height:3.3cqw}
+#cityVisit[data-kind=tea] .memory{position:absolute;bottom:2.3cqw;right:2.6cqw;height:5.4cqw;font-size:2.36cqw}
+#cityVisit .taskBar:has(.memory) #doTask{color:white;background:linear-gradient(#375974,#19354d);text-shadow:0 .08em #102036;box-shadow:inset 0 .2cqw #fffa,0 .24cqw #11182b,inset 0 -.28cqw #07204070;border-color:#132439}
+#cityVisit .taskBar:has(.memory) p{font-size:2.36cqw}
+#cityVisit #turnOver{order:-1}
+#cityVisit #cardInfo{order:-2}
+@media(orientation:portrait){#cityVisit .memory svg{width:5cqw;height:4.1cqw}#cityVisit .taskBar:has(.memory) p{font-size:3.7cqw}}
+
+#cityVisit .riverside{position:absolute;inset:0;background:url(eg-cairo-nile.webp) 26% 8% / 156% auto no-repeat}
+#cityVisit[data-kind=felucca] .riverside{background:#374266 url(eg-cairo-deck.webp) center/cover no-repeat}
+#cityVisit .printRoom{display:flex;align-items:center;justify-content:center;gap:4cqw;height:100%;background:linear-gradient(#34111855,#290b12cc),url(eg-cairo-cinema.webp) 0% 36%/225% auto}
+#posterArt{display:block;width:27cqw;aspect-ratio:2/3;border:.32cqw solid #f4c35d;box-shadow:0 0 0 .36cqw #64250e,0 1cqw 1.4cqw #1c0512aa}
+#cityVisit .printNote{width:52cqw;background:linear-gradient(135deg,#ffefb7,#fff5d4,#fbd691);text-align:center;border-radius:1cqw;color:#542219;box-shadow:0 0 0 .4cqw #471318,inset 0 0 0 .42cqw #ffe594,inset 0 0 0 .65cqw #b25b24,0 1cqw 1.2cqw #27061399;padding:2.1cqw 2.5cqw}
+#posterTitle{font-size:3.4cqw;font-weight:400;line-height:1.1;margin:0 0 .55cqw}
+#posterDate{display:block;font-size:2.16cqw;color:#923915}
+#posterDetail{display:grid;place-items:center;min-height:9.65cqw;line-height:1.25;font-size:2.42cqw;margin:1cqw auto 1.45cqw;text-wrap:balance;word-break:keep-all}
+#cityVisit .posterStrip{display:flex;gap:2.4cqw;justify-content:center}
+#cityVisit .posterStrip button{position:relative;border:.34cqw solid #60220e;box-shadow:0 .25cqw .4cqw #3f150988}
+#cityVisit .posterStrip img{display:block;width:8.75cqw;height:13.12cqw}
+#cityVisit .posterStrip button[aria-pressed=true]{box-shadow:0 0 0 .4cqw #ffd03f,0 0 0 .66cqw #ac4917}
+#cityVisit .posterStrip button:focus-visible{outline-color:#006084;outline-offset:.74cqw}
+#cityVisit[data-kind=theater]{width:min(95vw,133dvh,1100px)}
+#cityVisit[data-kind=theater] .workScene{height:47.85cqw}
+#cityVisit .posterRow,#cityVisit .projector{position:absolute;inset:0;background:#190e23 url(eg-cairo-hall.webp) center/100% 100%}
+#cityVisit .posterRow{display:flex;align-items:center;justify-content:center;gap:2.5cqw}
+#cityVisit .filmPoster{position:relative;display:block;background:linear-gradient(120deg,#a54a14,#fff5b3,#dc8832,#ffe59d);width:20.85cqw;padding:.42cqw;border:.23cqw solid #5b261c;border-radius:.55cqw;box-shadow:0 .7cqw 1.4cqw #180313,0 0 0 .18cqw #ffdd80}
+#cityVisit .filmPoster img{width:100%;aspect-ratio:2/3;display:block;object-fit:cover;border:.2cqw solid #381222}
+#cityVisit .filmPoster span{display:grid;place-items:center;font-size:2.35cqw;line-height:1.07;min-height:6.25cqw;text-wrap:balance;word-break:keep-all;color:#ffefb0;background:linear-gradient(#91252a,#5e111a);padding:.38cqw .5cqw;text-shadow:0 .14cqw #260817}
+#cityVisit .filmPoster:before,#cityVisit .filmPoster:after{content:"";position:absolute;pointer-events:none}
+#cityVisit .filmPoster:before{bottom:7.64cqw;right:1.25cqw;width:4.55cqw;height:4.55cqw;border-radius:50%;background:linear-gradient(#ffef97,#ffac26);box-shadow:0 0 0 .25cqw #501118,inset 0 .21cqw #fffcca,inset 0 -.32cqw #ca6122}
+#cityVisit .filmPoster:after{right:2.35cqw;bottom:8.67cqw;border-block:1.28cqw solid transparent;border-left:2.02cqw solid #5a1a0d}
+#cityVisit .filmPoster:focus-visible,#cityVisit .filmPoster:active{box-shadow:0 0 0 .39cqw #fff5a4,0 0 2.3cqw .76cqw #ffbb35}
+@media(hover:hover){#cityVisit .filmPoster:hover{transform:translateY(-.52cqw);box-shadow:0 0 0 .31cqw #fff5a4,0 0 2.3cqw .5cqw #ffbb35}}
+#screenStill{position:absolute;inset:15.4% 18.95% 17.9%;overflow:hidden;background:#080617}
+#screenStill img{display:block;width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){#screenStill img{animation:projectOn .62s ease-out}#cityVisit .filmPoster{transition:transform .18s ease-out}}
+@keyframes projectOn{from{opacity:0}to{opacity:1}}
+#cityVisit[data-kind=theater] .taskBar p{font-size:2.32cqw;line-height:1.27}
+@media(orientation:portrait){#cityVisit[data-kind=theater] .taskBar p{font-size:3.6cqw}}
+
+
+
+#cityVisit[data-kind=tea]{width:min(94vw,161dvh,1344px);background:#643a21;border-color:#281b28}
+.offscreen{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#cityVisit .windowView{position:relative}
+.windowView img{width:100%;display:block}
+#cityVisit #standUp{position:absolute;bottom:2.3cqw;left:2.6cqw;font-size:2.36cqw;min-width:14cqw;height:5.4cqw}
+.windowView i{position:absolute;left:77%;bottom:40%;width:2.8cqw;height:6cqw;border-radius:100%;border-left:.39cqw solid #fffc;opacity:0;filter:blur(.26cqw);animation:steam 3.85s infinite}
+.windowView i:nth-of-type(2){animation-delay:-1.15s;left:79%}
+.windowView i:nth-of-type(3){animation-delay:-2.28s;left:76%}
+@keyframes steam{0%{transform:translate(0,1cqw) scale(.6)}30%{opacity:.68}100%{transform:translate(1.3cqw,-5cqw) scale(1.28);opacity:0}}
+#cityVisit .paperView{display:flex;align-items:center;justify-content:center;gap:5cqw;perspective:154cqw;background:linear-gradient(#361b2159,#692e1f4a),url(eg-cairo-books.webp) center 38%/cover}
+#cityVisit .cardArrow{border-radius:50%;width:6.9cqw;height:6.9cqw;font-size:6.3cqw;padding:0 0 .5cqw}
+#flipCard{width:57cqw;height:38cqw;transform:rotate(-2deg);filter:drop-shadow(.15cqw 1cqw .72cqw #280f15a1)}
+.paper,.paper>span{position:absolute;inset:0;display:block;transition:transform .46s;transform-style:preserve-3d}
+.paper>span{transform-style:flat;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff9da;border:.18cqw solid #a57e53;padding:1.65cqw 1.65cqw 0;color:#283349;border-radius:.33cqw}
+.paper .front img{width:100%;height:83%;display:block;object-fit:cover}
+.paper .front span{display:block;font-size:3cqw;padding-top:1.15cqw}
+.paper .back,.turned .paper{transform:rotateY(180deg)}
+.paper .back{display:flex;align-items:center;padding:0 4cqw;text-align:left;line-height:1.48;word-break:keep-all;font-size:2.54cqw;background:repeating-linear-gradient(transparent 0 3.63cqw,#a68d6b45 3.63cqw 3.78cqw),#fff6da}
+.postStamp,.sign{position:absolute;right:3cqw;color:#b45639}
+.postStamp{font-size:1.78cqw;top:2.45cqw;letter-spacing:.11cqw;border:.42cqw double;padding:.37cqw .92cqw;transform:rotate(8deg)}
+.sign{bottom:3.7cqw;font-size:2.22cqw}
+@media(max-width:640px){.inCity #actions .gold{font-size:clamp(12px,3.4cqw,18px)}.inCity #hint{font-size:2.8cqw}}
+@media(orientation:portrait){#cityVisit:not([data-kind=tea]){width:94vw}#cityVisit .taskBar{flex-wrap:wrap;justify-content:center;padding-bottom:3cqw;gap:2cqw}#cityVisit .taskBar p{width:100%;text-align:center;font-size:3.95cqw;padding:1.5cqw 0}#cityVisit :is(.tool,.gold){height:9cqw;font-size:4cqw}#cityVisit h2{font-size:5cqw;padding:3.6cqw 0}#cityVisit .cross{height:8cqw!important;min-width:8cqw!important;right:2cqw;top:2cqw}#cityVisit .paperView{height:61cqw;gap:2cqw}#flipCard{width:69cqw;height:47cqw}.paper .back{font-size:3.41cqw;line-height:1.4}.sign{font-size:3.4cqw}}
+@media(prefers-reduced-motion:reduce){#cityVisit *{animation:none!important;transition:none!important}}
+
+#cityName{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-100%);background:#162941f5;color:white;border:2px solid #ffeaad;border-radius:11px;box-shadow:0 3px 0 #1b122b80;padding:4px 11px;font:700 clamp(12px,1.9cqw,18px)/1.35 "Noto Sans CJK KR",sans-serif;white-space:nowrap}
+#cityName:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffeaad}
+#cityVisit .pressCount{font-size:2.6cqw;color:#ffe792;white-space:nowrap}
+#cityVisit[data-kind=juice] .taskBar:has(.pressCount){justify-content:space-between}
+#conversation[data-person=hana] .face{background:url(eg-cairo-nile.webp) 14% center/210% auto}
+#conversation[data-person=tarek] .face{background:url(eg-cairo-nile.webp) 94% center/210% auto}
+#conversation[data-person=yasmin] .face{background:url(eg-cairo-cinema.webp) 3% center/220% auto}
+#conversation[data-person=rami] .face{background:url(eg-cairo-cinema.webp) 81% center/245% auto}
+@media(orientation:portrait){#cityName{padding:2px 6px;font-size:11px}#cityVisit .pressCount{font-size:4cqw}}
+
+
+body:has(dialog[open]) .inCity :is(#cityName,#actions){visibility:hidden}
+#cityVisit #machine{position:absolute;left:58%;top:4%;width:25%;height:58%;border-radius:34%;outline-offset:0}
+#cityVisit #machine:focus-visible{outline:3px solid #ffefb0;box-shadow:0 0 0 5px #4d2618}
+
+
+/* Place both actions below the original photograph credits. */
+#photos{width:min(94vw,750px);overflow:auto;word-break:keep-all}
+#photos h2{font-weight:400}
+#photos .statueActions{display:flex;align-items:center;justify-content:center;gap:.7em}
+#photos .statueActions button{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:2.4em;line-height:1.1;font:inherit;white-space:nowrap;padding:.35em 1.3em .45em;box-shadow:0 .15em #392232,inset 0 .13em #fffc,inset 0 -.2em #bd601e}
+#photos #done{height:auto;color:#fff7df;border:2px solid #221a2c;border-radius:.65em;box-shadow:0 .15em #332537,inset 0 .13em #fff6,inset 0 -.18em #091e42}
+#monumentShoot svg{width:1.64em;height:1.36em}
+#photos .statueActions button:active{transform:translateY(2px)}
+#photos .statueActions :focus-visible{outline:3px solid #086d99;outline-offset:2px}
+#photos figure img{height:clamp(72px, 100dvh - 224px, 255px)}
+#photos figcaption{font-size:.95em}
+body:has(#snapshot[open]) #photos,body:has(#snapshot[open]) #photos::backdrop{opacity:0}
+@media (max-height:440px){
+ #photos{font-size:clamp(13px,3.75dvh,16px)}
+ #photos figure img{height:clamp(64px,100dvh - 192px,185px)}
+ #photos small{margin:.38em 0 .7em}
+}
+@media (orientation:portrait){
+ #photos section{flex-flow:column;gap:.58em}
+ #photos figure{width:100%}
+ #photos figure img{height:clamp(80px,26dvh,230px)}
+ #photos .statueActions button{padding:.44em .85em}
+}
+@container (max-width:820px){
+ #actions[data-target=monument] .gold{min-width:90px;height:clamp(31px,5.35cqw,40px);font-size:clamp(13px,2.6cqw,16px)}
+ #cityName:has(+ #actions[data-target=monument]){font-size:clamp(11px,1.9cqw,14px);padding:2px 9px}
+}
+

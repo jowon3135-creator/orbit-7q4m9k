@@ -1,0 +1,8 @@
+@font-face{font-family:MarketArabic;src:url(arabic.ttf) format('truetype')}
+main{--action-margin:max(12.3cqw,88px)}
+#conversation[data-shop=true] .face{background:linear-gradient(#37243b35,#57351b26),url("khan.png") 86% 26% / 178% auto}
+#conversation[data-shop=true] #lines p{font-size:2.25cqw;line-height:1.35}
+#paperRoom{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#211826;overflow:hidden}
+#paperRoom iframe{width:100%;height:100%;display:block;border:0}
+@media(max-width:640px){main{--action-margin:82px}}
+.paperWait{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;justify-content:center;color:#fff4d9;background:#1d2a40;gap:.6em;font-size:clamp(18px,min(3vw,5vh),28px)}

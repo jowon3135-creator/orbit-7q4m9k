@@ -72,6 +72,7 @@ const videoPhone=(()=>{
  }
  function sync(){
   const n=rows().filter(unread).length;
+  link?.phoneStatus?.(n,silent);
   $('missCount').hidden=!n;$('missCount').textContent=n>99?'99+':n;
   const anchor=inTokyo?phoneKey:desk;
   if($('missCount').parentElement!==anchor)anchor.append($('missCount'),$('keySilent'));
@@ -167,7 +168,7 @@ const videoPhone=(()=>{
  function tick(now){
   const dt=Math.max(0,Math.min(120,now-lastTime));lastTime=now;
   if(!document.hidden){
-   if(mode==='play'&&visit.wait>0&&!heldAct&&!pad&&!goal&&!document.querySelector('dialog[open]')&&innerWidth>innerHeight){
+   if(mode==='play'&&!link?.paused?.()&&visit.wait>0&&!heldAct&&!pad&&!goal&&!document.querySelector('dialog[open]')&&innerWidth>innerHeight){
     visit.wait=Math.max(0,visit.wait-dt);
     if(!visit.wait&&visit.expected)incoming()
    }else if(stage==='ring'){

@@ -1,0 +1,319 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>두근두근 세계여행 · 이집트 사진첩</title>
+<meta name="robots" content="noindex,nofollow"><script>if(!window.frameElement)location.replace("../../")</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:#211713;color:#422714;display:grid;place-items:center;margin:0;height:100dvh;overflow:hidden;font:700 16px "Noto Sans CJK KR","Malgun Gothic",sans-serif}
+#app{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;background-image:var(--desk);background-size:200% 200%;isolation:isolate;user-select:none}
+#app[data-screen=book]{background-position:100% 0}#app[data-screen=cam]{background-position:0 100%}#app[data-screen=case]{background-position:100% 100%}
+button,select{cursor:pointer;touch-action:manipulation;border:.3cqw solid #462615;background:#fff4cf;color:#45271a;border-radius:1.5cqw;box-shadow:0 .4cqw #673718,inset 0 .27cqw #fff9;font:inherit;font-size:2cqw;padding:.5cqw 1.4cqw;white-space:nowrap}
+button:focus-visible,select:focus-visible{outline:.45cqw solid #19e8ff;outline-offset:.12cqw}
+button:active{translate:0 .24cqw}button:hover{filter:brightness(1.08)}
+main{position:absolute;inset:0;font-size:2cqw;animation:open .12s ease-out}
+@keyframes open{from{opacity:.82}}@media(prefers-reduced-motion:reduce){main{animation:none}}
+.back,.top,.head,.opt,.spot,.hint,.page,.turn,.lcd,.arrow,.cap,.trophy,.cover,.bottom{position:absolute}
+.top,.back,.opt{z-index:4;top:2.6%;min-height:4.9cqw;font-size:1.86cqw}.back,.top{left:1.8%}.opt{right:1.8%}
+.head,.cap,.hint{left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+i{font-size:1.82cqw;color:white;background:#046863;font-style:normal;border-radius:1.8cqw;min-width:3.2cqw;padding:.18cqw .6cqw}
+.hint,.cap{bottom:3.8%;border-radius:2.1cqw;font-size:1.95cqw;background:#182533ec;color:#fff5da;padding:.6cqw 2.2cqw;border:.18cqw solid #ffdd99}
+.lcd{left:20%;top:36.3%;width:43.1%;height:50.4%;background:#0b1016;color:white;border:0;box-shadow:none;border-radius:.3cqw;display:grid;place-items:center;padding:0;touch-action:pan-y;overflow:hidden}
+.pic{height:100%;aspect-ratio:1;display:block;background-repeat:no-repeat;pointer-events:none}
+.lcd .pic{position:absolute}
+.cap{bottom:1.5%;left:41.5%;font-size:1.7cqw;padding:.35cqw 1.6cqw}
+button,select{min-height:4.7cqw}main{animation:none}button:disabled{opacity:.55;cursor:default}
+.lcd{display:flex;align-items:center;justify-content:center}.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:49%;gap:2%;height:100%;width:100%;padding:.5cqw}
+.tile{position:relative;padding:0;border:0;overflow:hidden;border-radius:.6cqw;background:#1d2528;height:100%;box-shadow:none}
+.tile .pic{width:auto;height:100%;top:0;left:50%;transform:translateX(-50%);aspect-ratio:1;background-position:center}
+.tile em{position:absolute;right:0;top:0;background:#211809db;border-radius:0 0 0 .7cqw;padding:0 .4cqw;font-size:1.8cqw;color:#ffd451;font-style:normal}
+.tile:hover{outline:.26cqw solid gold}
+.solo{height:100%;width:100%;border:none;box-shadow:none;background:transparent;display:flex;position:relative;align-items:center;justify-content:center}
+.solo .pic{max-width:100%}.lcd,.leaf,.shelf,dialog .bigpic{touch-action:pan-y}.hint{font-size:1.72cqw}
+main button.dial{display:block;position:absolute;z-index:3;width:3.14%;height:8.6%;min-height:0;top:62.65%;padding:0;border:0;box-shadow:none;background:none;border-radius:0;filter:drop-shadow(0 .1cqw .14cqw #0009);touch-action:manipulation}
+.dial.next{left:75.8%}.dial.prev{right:24.35%}
+.dial svg{width:100%;height:100%;overflow:visible}
+.dial.prev svg{transform:scaleX(-1)}
+.dial path:first-child{fill:#231c2070;stroke:#e4c792a3;stroke-width:1.6}
+.dial path+path{fill:none;stroke:#fff5c9;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dial:active path:first-child,.dial:focus-visible path:first-child{fill:#f5af3580;stroke:#ffe6a5}
+main button.dial{width:5.625%;height:14.815%;top:59.63%;filter:none;overflow:visible}
+main .dial.next{left:75.625%}main .dial.prev{right:24.375%}
+.dial svg{display:block}
+.dial path:first-child{fill:#16111670;stroke:#ecce94cc;stroke-width:1.5}
+.dial path+path{stroke:#ffedb5;stroke-width:3.6}
+main:has(.lessonHint) .top,main:has(.lessonHint) .back{visibility:hidden}
+main button.opt{left:1.8%;right:auto;border-radius:3cqw;background:linear-gradient(#fff2bb,#ffd478);color:#39251d;font-weight:900}
+/* Transparent targets over the four metal keys on the right of the LCD. */
+.silver,.dialCenter{position:absolute;display:grid;place-items:center;min-height:0;border:0;box-shadow:none;background:none;padding:0;touch-action:manipulation;z-index:3}
+.silver{width:6.75%;height:11.48%;left:var(--x);top:calc(var(--y) + .82cqw);transform:translate(-50%,-50%);color:#fff6df;border-radius:1.2cqw}
+.silver .etch{display:grid;place-items:center;position:absolute;left:50%;top:calc(50% - .82cqw);transform:translate(-50%,-50%);width:3.65cqw;height:3.65cqw;border-radius:50%;color:#342826;transition:box-shadow .16s,background .16s}
+.silver svg,.dialCenter svg{display:block;width:2.42cqw;height:2.42cqw;stroke-width:2.2;filter:drop-shadow(0 .09cqw 0 #fff8)}
+.silver b{position:absolute;top:calc(50% + 1.4cqw);font-size:1.54cqw;line-height:1.06;letter-spacing:.01em;text-shadow:0 .1cqw .15cqw #000,0 0 .25cqw #000,0 0 .45cqw #000}
+.silver.active .etch,.dialCenter.saved{box-shadow:0 0 0 .15cqw #ffc653,0 0 .72cqw #ffc74c99;background:#ffb32463;color:#462601}
+.silver.active b{color:#ffdf72}
+.silver.engaged .etch{box-shadow:0 0 0 .18cqw #8cffff,0 0 .75cqw #6fdfff9c;background:#6bf2ff79;color:#112b38}
+.silver.engaged b{color:#9efaff}
+.silver:active,.dialCenter:active{translate:none}
+.silver:active .etch,.dialCenter:active{background:#3b260743;box-shadow:inset 0 .2cqw .5cqw #23170eae}
+.silver:active svg,.dialCenter:active svg{transform:translateY(.12cqw) scale(.94)}
+@media(hover:hover){.silver:hover .etch{box-shadow:0 0 0 .16cqw #fff3b0,0 0 .65cqw #ffbd3688}}
+.dialCenter{width:5.9%;aspect-ratio:1;left:75.625%;top:67.03%;transform:translate(-50%,-50%);border-radius:50%;color:#fff2c5}
+.dialCenter svg{width:3.14cqw;height:3.14cqw;filter:drop-shadow(0 .13cqw .17cqw black)}
+.dialCenter.saved svg,.silver.active[data-k=only] svg{fill:#ffda47;color:#513215}
+.dialCenter.saved{background:#6034075e}
+.camMeter{position:absolute;top:30.7%;left:73.72%;width:10.2%;height:15.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.2cqw;white-space:nowrap;pointer-events:none;background:linear-gradient(145deg,#233537,#0e1c20 58%,#162c30);border:.3cqw solid #171214;border-radius:.63cqw;box-shadow:0 .13cqw .08cqw #e7cec883,0 -.13cqw .13cqw #000b,inset 0 .24cqw .48cqw #000d;color:#c9e6db;font-weight:700;line-height:1.25;font-size:1.56cqw;letter-spacing:-.06em;text-shadow:0 0 .24cqw #80f8e537}
+.camMeter b{font-variant-numeric:tabular-nums;color:#ffe098;font-size:1.89cqw;letter-spacing:0;border-bottom:1px solid #d7f5dd40;padding-bottom:.24cqw;margin-bottom:.09cqw;width:86%;text-align:center}
+.camMeter span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#app[data-screen=cam] .cap{letter-spacing:0}
+#camLCD{isolation:auto}
+#camLCD .grid{padding:.46cqw;gap:.46cqw;grid-auto-rows:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+#camLCD .tile em{font:900 1.76cqw/1.25 sans-serif;padding:.1cqw .3cqw}
+.camMenu,.camEmpty{width:100%;height:100%;display:grid;background:linear-gradient(145deg,#1a2d3f,#0a141f 80%);color:#f1f6f9;letter-spacing:-.04em;line-height:1.15;position:relative}
+.camMenu:after,.camEmpty:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#ffffff07 2px 3px);box-shadow:inset 0 .15cqw .34cqw #0009}
+.camMenu svg,.camEmpty svg{width:2.2cqw;height:2.2cqw;flex-shrink:0}
+.camMenu button,.camEmpty button{display:flex;justify-content:center;align-items:center;gap:.6cqw;background:transparent;box-shadow:none;color:inherit;font-size:1.94cqw;min-height:0;padding:0;border:0;letter-spacing:-.04em;border-radius:.3cqw;line-height:1.12}
+.camMenu button:focus-visible,.camEmpty button:focus-visible{outline:.25cqw solid #7ff7ff;outline-offset:-.25cqw}
+.camMenu button:active,.camEmpty button:active{translate:none;background:#577487}
+.camMenu .lcdHead{display:flex;align-items:center;gap:.72cqw;font-size:2.15cqw;color:#ffda75;padding:0 0 0 1.1cqw;background:linear-gradient(#253d53,#1d3349);border-bottom:.15cqw solid #55718b}
+.lcdHead b{margin-right:auto}
+.lcdHead button{height:82%;background:#132331;border:.12cqw solid #738998;padding:0 1.1cqw;color:#fff4cb;font-size:1.81cqw}
+.lcdHead .camX{height:100%;width:5.1cqw;background:transparent;border:none;border-left:.12cqw solid #608098;color:white}
+.camCountries{grid-template-rows:17% 17% 51% 15%}
+.continents{display:flex;align-items:stretch;justify-content:space-between;background:#091624;border-bottom:.1cqw solid #4d6881}
+.continents button{flex:1 1 auto;border-radius:0;font-size:1.74cqw;color:#bdd1e2}
+.continents .current{box-shadow:inset 0 -.27cqw #ffcc53;background:#314759;color:#ffdb81}
+.nations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:.35cqw .45cqw;gap:.27cqw}
+.nations button,.typeChoices button{min-width:0;background:#203446;justify-content:flex-start;padding:0 .85cqw;gap:.58cqw;font-size:1.85cqw}
+.nations button.vacant{color:#c7d5e2;background:#182a3b}
+.nations .flag{font-size:2.08cqw}
+.camMenu i{margin-left:auto;background:none;padding:0;min-width:0;font-size:1.73cqw;font-style:normal;color:#a9ccdf;font-variant-numeric:tabular-nums}
+.nations button:not(.vacant) i{color:#ffe196}
+.camMenu .chosen,.camEmpty button{background:#ffd36a;color:#251c0e;border-color:transparent}
+.camMenu button.chosen i,.nations button.chosen:not(.vacant) i{color:#382a12}
+.camPages{background:#0d1d2c;display:flex;justify-content:center;align-items:center;gap:1.1cqw;border-top:.12cqw solid #45627b}
+.camPages span{font-size:1.7cqw;font-variant-numeric:tabular-nums;min-width:5cqw;text-align:center}
+.camPages button{height:100%;width:8cqw;color:#ffe197}
+.camPages svg{width:2.4cqw;height:2.4cqw;stroke-width:3}
+.kinds{grid-template-rows:17% 83%}
+.typeChoices{display:grid;grid-template-rows:repeat(5,1fr);padding:.44cqw;gap:.28cqw}
+.typeChoices button{padding:0 1.3cqw;gap:1.3cqw;font-size:2cqw}
+.typeChoices .cursor:not(.chosen){box-shadow:inset 0 0 0 .24cqw #ffd467}
+.camEmpty{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2cqw;font-size:2.24cqw}
+.camEmpty>svg{width:5cqw;height:5cqw;color:#ffda75;stroke-width:1.6}
+.camEmpty small{font-size:1.8cqw;color:#c9e0ee}
+.camEmpty button{min-height:4.8cqw;padding:0 1.4cqw}
+@media(hover:hover){.camMenu button:hover{box-shadow:inset 0 0 0 .18cqw #ffda75;filter:brightness(1.16)}}
+.nations button span:nth-child(2){letter-spacing:-.055em}
+.nations .flag{display:flex;align-items:center}
+.camMenu .typeChoices i{flex:1;text-align:right;margin-right:3.5cqw}
+.camMenu .typeChoices .chosen i{margin-right:0}
+/* Keep the arrow artwork registered to the dial while separating the three tap targets. */
+#app[data-screen=cam] main:has(.dialCenter) .dial.prev{right:27.325%}
+#app[data-screen=cam] main:has(.dialCenter) .dial.next{left:78.575%}
+#app[data-screen=cam] main:has(.dialCenter) .dial svg{position:absolute;top:0;pointer-events:none}
+#app[data-screen=cam] main:has(.dialCenter) .dial.prev svg{right:-2.95cqw}
+#app[data-screen=cam] main:has(.dialCenter) .dial.next svg{left:-2.95cqw}
+
+@font-face{font-family:Jua;src:url(jua.woff2)}
+body{background:#162638;font-family:Jua,sans-serif;font-weight:400}
+#app{--desk:url(desk.webp)}
+button,button b,b,.silver b,main button.opt{font-weight:400}
+button:focus-visible{outline:.26cqw solid #51faff}
+.camMeter b{font-weight:400}
+main button.opt{padding-inline:1.7cqw}
+.cap{font-size:1.9cqw;bottom:1%}
+.lcd{touch-action:pan-y}
+.camEmpty small{font-size:1.72cqw;text-align:center;line-height:1.4}
+.camEmpty{gap:.6cqw}
+.pic{background-size:cover;background-position:center}
+.grid .tile .pic{background-size:cover}
+</style>
+<div id="app" data-screen="cam"></div>
+<script>
+'use strict';
+const app=document.getElementById('app');
+window.boot=({data,photos,exit,view,save})=>{
+const regions=['아시아','유럽','아프리카','아메리카','오세아니아'],groups=[
+'JP일본 KR대한민국 TW대만 CN중국 VN베트남 TH태국 IN인도 MN몽골 ID인도네시아 SG싱가포르 PH필리핀 MY말레이시아',
+'FR프랑스 IT이탈리아 GB영국 ES스페인 DE독일 NL네덜란드 CH스위스 GR그리스 PT포르투갈 FI핀란드',
+'EG이집트 KE케냐 MA모로코 ZA남아공 GH가나 NG나이지리아 ET에티오피아 TZ탄자니아',
+'BR브라질 US미국 CA캐나다 MX멕시코 PE페루 CL칠레 AR아르헨티나 CO콜롬비아 CU쿠바 BO볼리비아',
+'AU호주 NZ뉴질랜드 FJ피지 WS사모아 TO통가 PW팔라우 VU바누아투 KI키리바시 TV투발루 PG파푸아뉴기니'].map(s=>s.split(' '))
+const names=Object.fromEntries(groups.flat().map(v=>[v.slice(0,2),v.slice(2)])),flag=k=>Array.from(k,x=>String.fromCodePoint(127397+x.charCodeAt())).join(''),title=k=>flag(k)+' '+names[k],region=k=>groups.findIndex(g=>g.some(s=>s.startsWith(k)))
+const btn=(k,label,cl='',extra='')=>'<button data-k="'+k+'" class="'+cl+'" '+extra+'>'+label+'</button>'
+
+let photoCountry='EG',category='전체',only=false,grid=data.pictures.filter(n=>photos[n]).length>1,pi=0;
+const state=()=>data, gallery=()=>data.pictures.map(id=>photos[id]).filter(Boolean);
+function filtered(){return gallery().filter(p=>(!photoCountry||p.c===photoCountry)&&(category==='전체'||p.type===category)&&(!only||state().stars.includes(p.id)))}
+const star=id=>state().stars.includes(id)
+// The body is the original 16:9 desk artwork. Positions are measured at 1280×720.
+const camPaths={
+ world:'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M3 9h18M3 15h18"/>',
+ image:'<rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 17 5-4 3 2 5-6 5 6"/>',
+ star:'<path d="m12 2 3.15 6.43L22 9.4l-5 4.89L18.2 21 12 17.8 5.8 21 7 14.29 2 9.4l6.85-.97Z"/>',
+ grid:'<path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>',
+ single:'<rect x="2.7" y="4.3" width="18.6" height="15.4" rx="2"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/>',
+ cross:'<path d="m5 5 14 14M19 5 5 19"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ flight:'<path d="M10 15 3 18l1-4 6-4V5a2 2 0 0 1 4 0v5l6 4 1 4-7-3-1 4 2 2H9l2-2Z"/>',
+ food:'<path d="M4 3v6q3 4 6 0V3M7 3v18m12 0V3q-5 2-4 11h4"/>',
+ tower:'<path d="M12 2v4M7 9l5-3 5 3zm2 0v7m6-7v7M5 16h14M4 21h16M7 16v5m10-5v5"/>',
+ spark:'<path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6"/>'
+}
+const camIcon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+camPaths[name]+'</svg>'
+const camTypes=['전체','이동','음식','관광','체험']
+let camMenu='',camArea=0,camPage=0,typeIndex=0
+function silver(k,name,icon,x,y,active=false){
+ const selector=k==='choose'||k==='type'
+ const stateInfo=selector?'aria-expanded="'+(camMenu===k)+'"':k==='only'?'aria-pressed="'+only+'"':''
+ return btn(k,'<span class="etch">'+camIcon(icon)+'</span><b>'+name+'</b>',
+  'silver'+(active?' active':'')+(camMenu===k?' engaged':''),
+  'style="--x:'+x/12.8+'%;--y:'+y/7.2+'%" aria-controls="camLCD" '+stateInfo)
+}
+function lcdHeader(icon,label,extra=''){
+ return '<div class="lcdHead">'+camIcon(icon)+'<b>'+label+'</b>'+extra+btn('camClose',camIcon('cross'),'camX','aria-label="메뉴 닫기"')+'</div>'
+}
+function countryLCD(){
+ const total=Math.ceil(groups[camArea].length/6)
+ const all=btn('allCountries','모든 나라',!photoCountry?'chosen':'','aria-pressed="'+!photoCountry+'"')
+ const tabs=regions.map((r,i)=>btn('continent'+i,r,i===camArea?'current':'','aria-pressed="'+(i===camArea)+'"')).join('')
+ const rows=groups[camArea].slice(camPage*6,camPage*6+6).map(s=>{
+  const c=s.slice(0,2),n=gallery().filter(p=>p.c===c&&(category==='전체'||p.type===category)&&(!only||star(p.id))).length
+  return btn('country'+c,'<span class="flag">'+flag(c)+'</span><span>'+names[c]+'</span><i>'+n+'</i>',(c===photoCountry?'chosen ':'')+(n?'':'vacant'),'aria-pressed="'+(c===photoCountry)+'"')
+ }).join('')
+ return '<div class="camMenu camCountries">'+lcdHeader('world','나라 선택',all)+'<div class="continents">'+tabs+'</div><div class="nations">'+rows+
+ '</div><div class="camPages">'+btn('camPrev',camIcon('left'),'','aria-label="이전 나라 목록"')+'<span>'+ (camPage+1)+' / '+total+'</span>'+btn('camNext',camIcon('right'),'','aria-label="다음 나라 목록"')+'</div></div>'
+}
+function typeLCD(){
+ return '<div class="camMenu kinds">'+lcdHeader('image','사진 종류')+'<div class="typeChoices">'+camTypes.map((t,i)=>{
+  const n=gallery().filter(p=>(!photoCountry||p.c===photoCountry)&&(!only||star(p.id))&&(!i||p.type===t)).length
+  return btn('kind'+i,camIcon(['grid','flight','food','tower','spark'][i])+(i?t:'모든 종류')+'<i>'+n+'장</i>'+(t===category?camIcon('check'):''),
+    (t===category?'chosen ':'')+(typeIndex===i?'cursor':''),'aria-pressed="'+(t===category)+'"')
+ }).join('')+'</div></div>'
+}
+function camera(){
+ const arr=filtered(),p=arr[pi],j=Math.floor(pi/6),len=arr.length
+ let lcd='',caption=''
+ if(camMenu==='choose')lcd=countryLCD()
+ else if(camMenu==='type')lcd=typeLCD()
+ else if(!p){
+  lcd='<div class="camEmpty">'+camIcon('image')+(gallery().length?'조건에 맞는 사진이 없어요.'+btn('reset','전체 사진 보기'):'아직 사진이 없어요.<small>체험을 마치고 기념사진을 찍어 보세요.</small>')+'</div>'
+ }else if(grid){
+  lcd='<div class="grid">'+arr.slice(6*j,6*j+6).map((x,i)=>btn('photo'+(6*j+i),'<span class="pic" data-img="'+x.id+'"></span>'+(star(x.id)?'<em>★</em>':''),'tile','aria-label="'+x.title+'"')).join('')+'</div>'
+  caption=len+'장　·　사진을 골라 보세요'
+ }else{
+  lcd=btn('zoom','<span class="pic" data-img="'+p.id+'"></span>','solo','aria-label="'+p.title+' 확대"')
+  caption=p.title+'　·　눌러서 확대'
+ }
+ const keys=silver('choose','나라','world',885,278,!!photoCountry)+silver('type','종류','image',885,363,category!=='전체')+
+  silver('only','별표만','star',896,613,only)+silver('grid',grid?'한 장씩':'목록',grid?'single':'grid',999,613)
+ const meter='<div class="camMeter" aria-live="polite"><b>'+(grid?(len?j+1:0)+' / '+Math.ceil(len/6)+' 쪽':(len?pi+1:0)+' / '+len+' 장')+'</b><span>'+(names[photoCountry]||'모든 나라')+'</span><span>'+(category==='전체'?'모든 종류':category)+'</span></div>'
+ const center=camMenu==='type'?btn('applyKind',camIcon('check'),'dialCenter','aria-label="종류 선택"'):
+  !camMenu&&p&&!grid?btn('star',camIcon('star'),'dialCenter'+(star(p.id)?' saved':''),'aria-label="'+(star(p.id)?'별표 해제':'별표 추가')+'" aria-pressed="'+star(p.id)+'"'):''
+ return '<div id="camLCD" class="lcd">'+lcd+'</div>'+keys+meter+dial('prev')+dial('next')+center+(caption?'<div class="cap">'+caption+'</div>':'')
+}
+function camTurn(d){
+ if(camMenu==='type')typeIndex=(typeIndex+d+camTypes.length)%camTypes.length
+ else{
+  const total=Math.ceil(groups[camArea].length/6)
+  camPage=(camPage+d+total)%total
+ }
+ render()
+}
+function camAction(k,num){
+ const old=camMenu
+ let focus=k
+ if(k==='choose'||k==='type'){
+  camMenu=camMenu===k?'':k
+  if(camMenu==='choose'){
+   camArea=photoCountry?region(photoCountry):0
+   camPage=photoCountry?Math.floor(groups[camArea].findIndex(x=>x.startsWith(photoCountry))/6):0
+  }
+  typeIndex=camTypes.indexOf(category)
+ }else if(k==='camClose'||(old&&k==='home')){
+  camMenu='';focus=old
+ }else if(k.startsWith('continent')){
+  camArea=num;camPage=0
+ }else if(k==='camPrev'||k==='camNext'){
+  camTurn(k==='camPrev'?-1:1);return true
+ }else if(k.startsWith('country')||k==='allCountries'){
+  photoCountry=k==='allCountries'?'':k.slice(-2)
+  pi=0;camMenu='';focus='choose'
+ }else if(k.startsWith('kind')||k==='applyKind'){
+  category=camTypes[k==='applyKind'?typeIndex:num];pi=0;camMenu='';focus='type'
+ }else if(k==='only'){
+  only=!only;pi=0;camMenu=''
+ }else if(k==='grid'){
+  grid=!grid;camMenu=''
+ }else if(k==='reset'){
+  photoCountry='';category='전체';only=false;pi=0;camMenu=''
+ }else return false
+ render()
+ if(k==='choose'||k==='type'||focus===old||k==='grid'||k==='only'||k.startsWith('continent')){
+  app.querySelector('[data-k="'+focus+'"]')?.focus({preventScroll:true})
+ }
+ return true
+}
+function dial(k){
+ const right=k==='next'
+ return btn(k,'<svg viewBox="0 0 54 80"><path d="M37 3 A52.3 52.3 0 0 1 37 77 L19.5 59.5 A27.58 27.58 0 0 0 19.5 20.5Z"/><path d="M36 32L44 40L36 48"/></svg>','dial '+k,'aria-label="'+(right?'다음':'이전')+(camMenu==='choose'?' 나라 목록':camMenu==='type'?' 사진 종류':' 사진')+'"')
+}
+
+function render(){
+ app.innerHTML='<main>'+btn('home','← 뒤로','opt')+camera()+'</main>';
+ for(const node of app.querySelectorAll('[data-img]')){
+  const photo=photos[Number(node.dataset.img)];
+  node.style.backgroundImage='url("'+photo.src+'")';
+  photo.imprint?.(node);
+ }
+}
+function step(n){
+ if(camMenu)return camTurn(n);
+ const count=filtered().length;
+ if(!count)return;
+ if(grid){const pages=Math.ceil(count/6);pi=6*((Math.floor(pi/6)+n+pages)%pages)}
+ else pi=(pi+n+count)%count;
+ render()
+}
+function go(k){
+ const n=Number(k.match(/\d+$/)?.[0]||0);
+ if(camAction(k,n))return;
+ if(k==='home')return exit();
+ if(k==='prev'||k==='next')return step(k==='prev'?-1:1);
+ if(k.startsWith('photo')){pi=n;grid=false}
+ if(k==='zoom')return view(filtered()[pi].id);
+ if(k==='star'){
+  const id=filtered()[pi]?.id;if(id===undefined)return;
+  const a=data.stars;
+  if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);
+  save();pi=Math.max(0,Math.min(pi,filtered().length-1));
+ }
+ render()
+}
+let tap=null,until=0;
+document.onpointerdown=e=>tap=e.isPrimary?e:null;
+document.onpointercancel=()=>tap=null;
+document.onpointerup=e=>{
+ const a=tap;tap=null;
+ if(!a||e.pointerId!==a.pointerId)return;
+ const dx=e.clientX-a.clientX,dy=e.clientY-a.clientY;
+ if(a.target.closest('.lcd')&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){
+  until=performance.now()+200;step(dx<0?1:-1);return
+ }
+ if(Math.hypot(dx,dy)>10||a.target.closest('button,.lcd')||e.target.closest('button,.lcd'))return;
+ if(camMenu)go('camClose');
+ else{
+  const r=app.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  if(x<.12||x>.88||y<.095||y>.96)exit()
+ }
+};
+document.onclick=e=>{
+ const b=e.target.closest('[data-k]');
+ if(b&&!b.disabled&&(!e.detail||performance.now()>until))go(b.dataset.k)
+};
+document.onkeydown=e=>{
+ if(e.key==='Escape'){e.preventDefault();if(!e.repeat)go('home')}
+ else if(['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)
+ else if(camMenu==='type'&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();step(e.key==='ArrowUp'?-1:1)}
+ else if(camMenu==='type'&&e.key==='Enter'&&e.target===document.body)go('applyKind')
+};
+render()
+}
+</script></html>

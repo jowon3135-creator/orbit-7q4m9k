@@ -1,0 +1,25 @@
+#success{pointer-events:none}
+#success .frame{pointer-events:auto;padding:2.1cqw 2.4cqw 2.2cqw;width:44cqw}
+#success .acts{margin-top:1.3cqw}
+#success .acts button{width:auto;flex:1;}
+#success #shoot{width:100%;height:6.2cqw;gap:1cqw;font-size:2.64cqw;overflow:hidden}
+#success.posing,#game.taking #hud{visibility:hidden}
+#exposure .reticle{left:71%;top:56%;width:43cqw}
+#hud{z-index:1}
+#albumButton{margin-left:0}
+#albumButton svg,#shoot svg{stroke:none;fill:initial}
+#albumDialog,#snapshot{margin:auto;font-weight:400;font-family:Jua,sans-serif;color:#fff9dc}
+#albumDialog::backdrop{background:#0e1a29d1}
+#printCard figcaption svg{stroke:none}
+#snapshot .gold{height:auto}
+#snapshot #shotTitle{margin-bottom:.9cqw}
+#shotNote{font-size:1.8cqw}
+#snapshot .printActions{justify-content:center}
+#snapshot,#albumDialog{outline:0}
+#game[data-mode=play] #scene{cursor:grab}
+#game[data-mode=play] #scene:active{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+ #shoot:not(.collected):after{content:'';position:absolute;inset:-25% auto -25% -45%;width:23%;background:linear-gradient(90deg,#fff0,#fffe,#fff0);rotate:24deg;animation:light 2.8s infinite;pointer-events:none}
+}
+@media(max-height:440px){#success .acts button{min-height:6cqw}#success #shoot{height:7cqw}}
+

@@ -1,0 +1,49 @@
+/* The field trial opens the existing camera directly from the header. */
+#swap{margin-left:0}
+#albumButton{margin-left:auto;font-size:1.89cqw;gap:.47cqw}
+#albumButton svg,#shoot svg{width:3.2cqw;height:2.9cqw;stroke:none;fill:initial;filter:drop-shadow(0 .14cqw .07cqw #0c1d2a59)}
+#albumDialog{width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;max-width:none;max-height:none;background:#192e44;border:0;box-shadow:none;padding:0;border-radius:0;overflow:hidden}
+#albumDialog iframe{display:block;position:absolute;inset:0;width:100%;height:100%;border:0}
+#leaveAlbum{position:absolute;top:2%;left:2%;font-size:max(18px,2vw);color:ivory;height:auto;padding:.48em 1em}
+#finish{top:34.7%;left:72.4%;width:37.6%;padding:2.7cqw 2cqw 2.3cqw;background:linear-gradient(145deg,#294f70,#142d44 78%);box-shadow:inset 0 0 0 .22cqw #ffdc8a,0 .38cqw #101b2b,0 .9cqw 1.55cqw #54301d60}
+#finish.posing{visibility:hidden}
+#ride #finish p{margin:.44cqw 0 1.03cqw;font-size:2.05cqw}
+#ride #shoot{font-size:2.42cqw;width:100%;padding:.69cqw 0 .87cqw;gap:.66cqw;border-radius:1.13cqw}
+#shoot svg{width:3.82cqw;height:3.12cqw}
+#routes{display:flex;gap:.64cqw;padding-top:.94cqw}
+#finish #routes .tool{padding:.72cqw .6cqw .87cqw;margin:0;flex:auto;height:auto;font-size:1.86cqw;background:linear-gradient(#4b708d,#30506e 49%,#294762 50%,#253e59);box-shadow:inset 0 .12cqw #a0c7d4aa,0 .2cqw #0d1c32}
+#shotNote{display:block;font-size:1.59cqw;margin:.81cqw 0 0;color:#fff3b4;white-space:normal}
+#exposure{position:absolute;inset:0;background:#12263535}
+.reticle{position:absolute;left:28.5%;top:47%;transform:translate(-50%,-50%);width:44cqw;aspect-ratio:1;filter:drop-shadow(0 .15cqw .3cqw #15112a99)}
+.reticle i{position:absolute;width:13%;height:13%;border:solid #fffde6;border-width:.5cqw 0 0 .5cqw;border-top-left-radius:.7cqw}
+.reticle i:first-child{left:0;top:0}.reticle i:nth-child(2){right:0;top:0;rotate:90deg}.reticle i:nth-child(3){bottom:0;right:0;rotate:180deg}.reticle i:nth-child(4){left:0;bottom:0;rotate:-90deg}
+@media(prefers-reduced-motion:no-preference){
+ #exposure:not([hidden]) .reticle{animation:focusLens .38s ease-out both}
+ #exposure.flash{background:#fffef0}
+ @keyframes focusLens{from{scale:1.22;opacity:.3;transform-origin:0 0}to{scale:1;opacity:1;transform-origin:0 0}}
+ @keyframes dimLens{from{opacity:.62}to{opacity:1}}
+}
+@media(max-width:680px),(max-height:330px){
+ #finish{width:41%;left:73%;top:32.8%}
+ #ride #shoot{font-size:2.75cqw;min-height:6cqw}
+ #finish #routes .tool{font-size:2.1cqw;min-height:5.7cqw}
+ #albumButton{font-size:2.1cqw}
+}
+/* Japan's 1280 × 720 still uses a 594-square picture centered at (640,320). */
+dialog#snapshot{padding:0;margin:auto;border:0;box-shadow:none;background:none;overflow:visible;border-radius:0;max-width:none;max-height:none;width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;color:white;container-type:inline-size;touch-action:manipulation;user-select:none}
+dialog#snapshot::backdrop{background:#101a32ca}
+dialog#snapshot.closing,dialog#snapshot.closing::backdrop{opacity:0;transition:opacity .30s linear}
+#snapshot .instant{position:absolute;inset:0;text-align:center}
+#snapshot #printCard{position:absolute;left:50%;top:44.444%;translate:-50% -50%;width:47.96875cqw;aspect-ratio:1;background:#fff6e3;padding:.78125cqw;box-shadow:0 .7cqw 1.72cqw #0b152db3;margin:0;box-sizing:border-box;border-radius:2.09cqw}
+#snapshot #printArt{width:100%;height:100%;position:relative;border-radius:1.485cqw;overflow:hidden}
+#snapshot #printArt img{display:block;position:static;width:100%;height:100%;max-height:none;max-width:none;margin:0;padding:0;border-radius:0;object-fit:cover}
+#snapshot #printed{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 clamp(12px,1.6cqw,23px)/1.2 system-ui,sans-serif;color:white;box-shadow:none;text-shadow:none;background:#112f4bed;border:2px solid #ffebaf;border-radius:14px;padding:.55em .84em;margin:0;min-width:0;min-height:0;height:auto;cursor:pointer}
+#snapshot #printed:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-height:460px),(orientation:portrait){#snapshot #printed{bottom:1.35%;font-size:clamp(11px,1.95cqw,15px);padding:.34em .78em;border-radius:10px}}
+@media(orientation:portrait){dialog#snapshot{height:auto;aspect-ratio:1/1.12}#snapshot #printCard{width:91cqw;border-radius:4cqw;padding:1.4cqw}#snapshot #printArt{border-radius:2.7cqw}#snapshot #printed{font-size:clamp(14px,3.8cqw,23px);bottom:3%}}
+
+
+/* Leave the in-world scene visible behind the print. */
+body:has(#snapshot[open]) :is(main > header,#finish,#hud,#success,#cityVisit,#cityName,#actions,#alleyShoot,#act,#hint),
+body:has(#snapshot[open]) #cityVisit::backdrop{opacity:0!important}
+
