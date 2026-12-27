@@ -264,6 +264,7 @@ const cairoCab=(()=>{
   info.hidden=false;info.textContent=text
  }
  function reset(){
+  StreetPeople.clear()
   leaveVisit();
   ++token;localSource=previousFrame=null;clearTimeout(timeout);activeRank=busy=false;mode='idle';pick=null;
   stopService();if(large.open)large.close();
@@ -283,7 +284,7 @@ const cairoCab=(()=>{
    if(f===destFrame&&mode==='visit')travelPlaces.visit(travelPlaces.egCabs[key])
   },place:dest.key,title:dest.name,girl,via:journey.kind,rank:rankService(f,dest.key)};f.title=dest.name;f.allowFullscreen=true;
   f.addEventListener('load',()=>observeStreet(f));
-  f.src='egypt/giza/?v=0151&place='+dest.key;frameShell.append(f);
+  f.src='egypt/giza/?v=0152&place='+dest.key;frameShell.append(f);
   timeout=setTimeout(()=>{if(destFrame===f&&!ready)loadError()},22000);
   f.onerror=()=>{if(destFrame===f)loadError()}
  }
@@ -1003,6 +1004,7 @@ const cairoCab=(()=>{
  service.addEventListener('cancel',e=>{if(onPlatform())e.preventDefault()});
  service.addEventListener('close',()=>{if(!service.open)stopService()});
  function stopService(){
+  if(route?.kind==='metro')StreetPeople.clear()
   route=null;joystick=null;walkingKeys.clear();cancelAnimationFrame(raf);
   if(service.open)service.close();
   service.inert=false;frameShell.inert=blockedByMenu;localBar()
@@ -1225,6 +1227,7 @@ const cairoCab=(()=>{
    box(c,521,215,238,241,6,null,'#ffbc12',10);box(c,521,215,238,241,6,null,'#fff7b3',4);c.restore()
   }
   const waiting=service.open&&!chatting()&&!nearDoor,staff=()=>drawGuide(c,railGuide,p.x,waiting&&nearStaff(),waiting);
+  const atStation=service.open&&StreetPeople.transit(c,'metro')
   if(p.y>=railGuide.y)staff();
   if(p.y>=wayOut.y)drawExit(c,waiting&&nearExit());
   shadow(c,p.x,p.y,36,9);
@@ -1233,6 +1236,7 @@ const cairoCab=(()=>{
   const z=p.size||1;metroPerson(c,railGait,p.dir,p.steps,p.walk,126*z,144*z,3);c.restore();
   if(p.y<wayOut.y)drawExit(c,waiting&&nearExit());
   if(p.y<railGuide.y)staff();
+  if(atStation)StreetPeople.speak(c,p.x,p.y);
   if(closing>0){
    c.save();c.beginPath();c.rect(520,216,240,240);c.clip();
    for(const facing of [1,-1]){
@@ -1630,6 +1634,7 @@ const cairoCab=(()=>{
   if(!street){c.drawImage(shade,0,0,W,H);drawStop(c,airportShelter,near===75)}
   if(near===72){c.save();c.scale(R,R);light(doorShape);c.restore()}
   const kid=r?.kid||{x,y,dir,steps,walk:motion},adult=r?.adult||{...driver,left:x<driver.x,eye:!reduced.matches&&t%4280<137};
+  const atTerminal=!street&&!r&&mode==='idle'&&StreetPeople.transit(c,'terminal');
   const attendant=()=>drawGuide(c,busGuide,kid.x,near===76,!r&&near!==75&&near!==72);
   if(!street&&kid.y>=busGuide.y)attendant();
   if(r?.atCurb)boardingPeople(c,r);
@@ -1643,7 +1648,9 @@ const cairoCab=(()=>{
   }
   if(!street&&kid.y<busGuide.y)attendant();
   if(street||(!r&&near===74)||Math.abs(kid.x-pole.x)<112)sign(c,!r&&near===74);
-  car(c,r);if(r)dip(c,r.fade,W,H);c.restore()
+  car(c,r);
+  if(atTerminal)StreetPeople.speak(c,kid.x,kid.y);
+  if(r)dip(c,r.fade,W,H);c.restore()
  }
  // A single menu is shared with the airport, including its phone badge and passbook.
  const guidance={

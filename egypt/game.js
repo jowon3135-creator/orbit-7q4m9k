@@ -252,7 +252,7 @@ $('sound').onclick=()=>{muted=!muted;write(storeKey+'mute',String(muted));muteBu
 show('wide',document.fullscreenEnabled);
 $('wide').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('wide',false)}};
 $('swap').onclick=()=>{female=!female;write(whoKey,actor());if(mode==='won')won(true);else startScene()};
-$('leave').onclick=$('backField').onclick=()=>location.href='giza/?from=maze&v=0151';
+$('leave').onclick=$('backField').onclick=()=>location.href='giza/?from=maze&v=0152';
 $('start').onclick=()=>start();$('fresh').onclick=$('replay').onclick=()=>start(true);
 $('bookButton').onclick=()=>menu(true);$('pause').onclick=()=>menu(false);
 $('resume').onclick=$('close').onclick=closeMenu;

@@ -99,7 +99,7 @@
 @media(orientation:portrait){#cityName{padding:2px 6px;font-size:11px}#cityVisit .pressCount{font-size:4cqw}}
 
 
-body:has(dialog[open]) .inCity :is(#cityName,#actions){visibility:hidden}
+body:has(dialog[open]) main :is(#cityName,#actions){visibility:hidden}
 #cityVisit #machine{position:absolute;left:58%;top:4%;width:25%;height:58%;border-radius:34%;outline-offset:0}
 #cityVisit #machine:focus-visible{outline:3px solid #ffefb0;box-shadow:0 0 0 5px #4d2618}
 

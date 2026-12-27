@@ -138,7 +138,7 @@ const GizaInteractions=(()=>{
   const anchor=(id==='stand'||id==='grain')?Math.min(327,y-141):id==='arch'||id==='backGate'?Math.min(253,y-197):id==='desk'?Math.min(316,y-141):y-141;
   panel.style.top=(Math.min(anchor,City.limit(id))/7.2)+'%';
   const transit=withBay()?rank.label(id):null;
-  if(transit||City.active(place))City.label(id,camera,transit);
+  City.label(id,camera,transit);
   if(id==='camel'){
    info.style.left=((1250-camera)/12.8)+'%';
    info.style.top='43.4%'

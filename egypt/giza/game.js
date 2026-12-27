@@ -83,7 +83,10 @@ async function set(p){
  tell('');
  const time=setTimeout(()=>{if(id===cycle)tell('풍경을 준비하고 있어요.')},180);
  try{
+  const crowdReady=StreetPeople.load(p,load);
   const [pic,player,camelPic,people,stall]=await Promise.all([load(alley()?'eg-khan-alley.webp':City.indoor(p)?City.image(p):p+'.png'),load(atlas),block()?load('camel.png'):null,hasLocals()?GizaPeople.loadSheets(load,p):null,market()?Khan.prepare(load):null]);
+  if(id!==cycle)return;
+  const sprites=await crowdReady;
   if(id!==cycle)return;
   const composed=await City.backdrop(p,pic);
   if(id!==cycle)return;
@@ -91,6 +94,7 @@ async function set(p){
   if(id!==cycle)return;
   bg=composed;hero=player;
   GizaPeople.prepare(people||[]);
+  StreetPeople.enter(p,sprites);
   if(City.active(p))City.prepare(p);
   if(stall)encounter.prepareMarket(stall,GizaPeople.list);
   if(alley())encounter.registerPeople(GizaPeople.list);
@@ -182,16 +186,17 @@ function behindAnimal(){
  ctx.save();ctx.globalAlpha=.48;ctx.drawImage(mask,x-68,y-148);ctx.restore();
 }
 // Repaint idle highlights at 30 fps only while an encounter is visible.
+const needsAmbientFrame=()=>encounter.animated||(block()&&!hide&&!encounter.reduced.matches);
 function glowTick(now){
  glowFrame=0;
- if(!showing()||!encounter.animated||document.hidden)return;
+ if(!showing()||!needsAmbientFrame()||document.hidden)return;
  // Avoid repainting the streets behind an opaque train, bus or platform.
  if(journey?.rank?.covered()){scheduleGlow();return}
- if(!frame&&now>=nextGlow){nextGlow=now+((market()||alley()||City.active(place))&&!encounter.active?66:33);paint()}
+ if(!frame&&now>=nextGlow){nextGlow=now+(!encounter.active?66:33);paint()}
  scheduleGlow()
 }
 function scheduleGlow(){
- if(!glowFrame&&encounter.animated&&showing()&&!document.hidden)glowFrame=requestAnimationFrame(glowTick)
+ if(!glowFrame&&needsAmbientFrame()&&showing()&&!document.hidden)glowFrame=requestAnimationFrame(glowTick)
 }
 document.addEventListener('close',()=>{if(showing())paint()},true);
 encounter.reduced.addEventListener('change',()=>paint());
@@ -211,11 +216,13 @@ function paint(){
  }
  if(hide)return;
  ctx.save();ctx.translate(-cameraX,0);
+ const crowd=!capturing&&StreetPeople.begin(ctx,cameraX);
  if(City.active(place)){City.draw(ctx);GizaPeople.shadows(ctx)}
  if(alley()){Bazaar.court(ctx);GizaPeople.shadows(ctx)}
  if(market()){Khan.draw(ctx);GizaPeople.shadows(ctx)}
  if(block()){encounter.draw(ctx,'pyramid');camelShadow();GizaPeople.shadows(ctx)}
  if(withBay()){rank.props(ctx,capturing?null:encounter.active);rank.guide(ctx,x,capturing?null:encounter.active,capturing)}
+ if(crowd)StreetPeople.front(ctx,cameraX);
  if(capturing){
   GizaPeople.draw(ctx,()=>true);GizaPeople.mark(ctx);ctx.restore();return
  }
@@ -227,6 +234,7 @@ function paint(){
  gait.paint(ctx,hero,girl,dir,stride,moving,126,144,3);
  ctx.restore();
  if(hasLocals()){if(block()&&y<camel.base){drawAnimal();behindAnimal()}GizaPeople.draw(ctx,o=>y<o.y);GizaPeople.mark(ctx)}
+ if(crowd)StreetPeople.speak(ctx,x,y);
  if(withBay()){
   if(y<rank.dy)rank.host(ctx,x,encounter.active);
   rank.vehicle(ctx,encounter.active,x)
@@ -280,7 +288,7 @@ function point(e){
  const r=stage.getBoundingClientRect();
  return {x:1280*(e.clientX-r.left)/r.width,y:720*(e.clientY-r.top)/r.height};
 }
-const stageHit=p=>withBay()&&rank.hit(p.x+cameraX,p.y,encounter.active)?encounter.active:City.active(place)?City.hit(p):Bazaar.hit(p);
+const stageHit=p=>StreetPeople.coversShop(p.x+cameraX,p.y)?'':withBay()&&rank.hit(p.x+cameraX,p.y,encounter.active)?encounter.active:City.active(place)?City.hit(p):Bazaar.hit(p);
 let tapped='';
 stage.onpointerdown=e=>{
  tapped='';

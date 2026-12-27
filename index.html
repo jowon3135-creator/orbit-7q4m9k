@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.1</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.2</title>
 <meta name="description" content="일본 친구들의 사진 이야기를 듣고 이집트에서 카이로 도심과 시장, 기자 피라미드를 탐험해 보세요. 집에 돌아와 여행 사진과 기념품을 전시하고 기행문도 쓸 수 있어요.">
 <link rel="canonical" href="https://jowon3135-creator.github.io/orbit-7q4m9k/">
 <meta property="og:type" content="website">
@@ -1609,6 +1609,7 @@ function loadPeople(group){
 }
 let cast=[],pendingHall=null
 function prepareHall(at){
+ if(at===2)StreetPeople.warm()
  const art=airportArt[at]||hall
  requestAirportImage(art,hallFiles[at])
  if(pendingHall?.at===at&&pendingHall.owner===trip)return
@@ -2375,13 +2376,16 @@ function paint(t){
  if(inside)ctx.drawImage(terminalLayer(background,trip.at),0,0);else ctx.drawImage(background,0,0,1586,992*plazaRatio)
  if(route.length){const [u,v]=route.at(-1);drawWalkTarget(ctx,u,v)}
  const dim=focusLesson()
- groundArt(false,dim);drawFriends(false,dim)
+ groundArt(false,dim)
+ const inCairo=inside&&trip?.at===2&&!dim&&StreetPeople.transit(ctx,'hall')
+ drawFriends(false,dim)
 
  ctx.fillStyle='#39233954';ctx.beginPath();ctx.ellipse(x-8,y-3,35,10,0,0,7);ctx.fill()
  ctx.save();ctx.translate(x,y);if(dir>4)ctx.scale(-1,1)
  plazaWalk.paint(ctx,atlas,girl,dir,steps,motion,106,122,2,dim?lessonShade:null)
  ctx.restore()
  groundArt(true,dim);drawFriends(true,dim)
+ if(inCairo)StreetPeople.speak(ctx,x,y)
  tokyo.hallLabel()
 }
 </script>
@@ -6513,7 +6517,7 @@ dialog{font-family:Jua,sans-serif}
  <div id="credits"><a rel="noopener noreferrer" target="_blank" id="author"></a> · <a rel="noopener noreferrer" target="_blank" id="licence"></a></div>
  <button id="closePic" class="tool cross" aria-label="사진 닫기"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 </dialog>
-</template><link rel="stylesheet" href="cai/cab.css"><script src="cai/storage.js"></script><script src="cai/collection.js"></script><script src="pad.js"></script><script src="cai/cab.js?v=0151"></script>
+</template><link rel="stylesheet" href="cai/cab.css"><script src="cai/storage.js"></script><script src="cai/collection.js"></script><script src="pad.js"></script><script data-airport src="egypt/giza/pedestrians.js?v=0152"></script><script src="cai/cab.js?v=0152"></script>
 <template id="talkTemplate"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button{font:inherit;line-height:1.1;cursor:pointer;border:0;background:none;color:inherit;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
