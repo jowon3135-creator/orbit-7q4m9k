@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.3</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" fetchpriority="high" href="travel-media-v3/art/3b4d17d12f5f.webp"><link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin><title>두근두근 세계여행 · 일본과 이집트 여행 0.15.4</title>
 <meta name="description" content="일본 친구들의 사진 이야기를 듣고 이집트에서 카이로 도심과 시장, 기자 피라미드를 탐험해 보세요. 집에 돌아와 여행 사진과 기념품을 전시하고 기행문도 쓸 수 있어요.">
 <link rel="canonical" href="https://jowon3135-creator.github.io/orbit-7q4m9k/">
 <meta property="og:type" content="website">
@@ -2279,6 +2279,10 @@ function conversationMark(c,x,headY){
 }
 // Top padding of the 192×256 portraits, above the tallest frame in each set.
 function portraitTop(portrait){return portrait<=4?38:portrait<=18?36:portrait===27?19:14}
+// Conversation markers use the same world-space head anchor as the sprite.
+function airportTalkMark(i,u,headY){
+ if(near!==i&&!lesson&&talk.hidden&&!fly&&!showingGift)conversationMark(ctx,u,headY)
+}
 function drawFriends(front,dim){
  coords.forEach(([u,v],j)=>{
  if((v>y)!==front)return
@@ -2296,8 +2300,7 @@ function drawFriends(front,dim){
  if(dim&&!lit)ctx.drawImage(shadedFrame(d.img,frame*192,0,192,256),-48,-126,96,128)
  else ctx.drawImage(d.img,frame*192,0,192,256,-48,-126,96,128)
  ctx.restore()
- if(isHnd()&&!lit&&!dim&&talk.hidden&&!fly)
-  conversationMark(ctx,u,v-126+portraitTop(d.portrait)*.5)
+ airportTalkMark(j+3,u,v-126+portraitTop(d.portrait)*.5)
  })
 }
 
@@ -3877,6 +3880,7 @@ function groundArt(front,dim){
   if(dim&&id!==0){ctx.fillStyle=lessonShade;ctx.fillRect(980,438,110,150)}
   ctx.restore()
   if(id===0)light(outline)
+  airportTalkMark(0,1045,449)
  }
  if(hasExit()&&front===(y<plazaSign.y))drawAirportSign(ctx,trip.at===2?cairoSign:isHnd()?jpStation:plazaSign,id===exitIndex,dim)
  // The entrance, shop and counters are painted on the backdrop. Their
